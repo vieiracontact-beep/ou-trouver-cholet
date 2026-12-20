@@ -37,10 +37,15 @@
     if (txt === "24/7") return Array.from({ length: 7 }, () => [[0, 1440]]);
     const semaine = Array.from({ length: 7 }, () => []);
     let lu = false;
-    for (let regle of txt.split(";")) {
+    // Règles séparées par « ; » (remplacent) ou par « , » avant un nouveau jour (s'ajoutent).
+    const regles = [];
+    for (const r of txt.split(";")) r.split(/(?<=\d),\s*(?=(?:Mo|Tu|We|Th|Fr|Sa|Su)(?:\s*-\s*(?:Mo|Tu|We|Th|Fr|Sa|Su))?\s+\d)/)
+      .forEach((x, i) => regles.push([x, i > 0]));
+    for (let [regle, ajout] of regles) {
       regle = regle.trim();
       if (!regle) continue;
       if (/^PH\b/.test(regle) || /^SH\b/.test(regle)) continue; // jours fériés / vacances : ignorés
+      if (/^\d{4}\b/.test(regle) || /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/.test(regle)) continue; // exceptions datées : ignorées
       regle = regle.replace(/,\s*PH\b/g, "");
       const m = regle.match(/^((?:(?:Mo|Tu|We|Th|Fr|Sa|Su)(?:\s*-\s*(?:Mo|Tu|We|Th|Fr|Sa|Su))?\s*,?\s*)+)\s+(.+)$/);
       let jours, heures;
@@ -51,7 +56,7 @@
       if (/^(off|closed)$/i.test(heures)) { jours.forEach(j => (semaine[j] = [])); lu = true; continue; }
       const p = plages(heures);
       if (!p) return null;
-      jours.forEach(j => (semaine[j] = p));
+      jours.forEach(j => (semaine[j] = ajout ? semaine[j].concat(p).sort((a, b) => a[0] - b[0]) : p));
       lu = true;
     }
     return lu ? semaine : null;

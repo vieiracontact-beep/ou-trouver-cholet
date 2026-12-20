@@ -66,6 +66,10 @@ def sans_accents(t):
     return "".join(c for c in unicodedata.normalize("NFD", t) if unicodedata.category(c) != "Mn")
 
 
+def compact(nom):
+    return re.sub(r"[^a-z0-9]", "", sans_accents(nom.lower()))
+
+
 def jetons(nom):
     t = re.sub(r"[^a-z0-9 ]", " ", sans_accents(nom.lower()))
     vides = {"sarl", "sas", "sasu", "eurl", "sa", "snc", "et", "de", "du", "la", "le", "les", "des", "cholet", "magasin", "l", "d"}
@@ -151,10 +155,11 @@ def ajouter_sirene(sortie, sirene):
         doublon = False
         for c, jc, pc in osm + [(a, jetons(a["n"]), (a["lat"], a["lon"])) for a in ajoutes]:
             d = distance_m(pos, pc)
-            if d > 400:
+            if d > 1500:
                 continue
             commun = len(j & jc) / max(1, min(len(j), len(jc))) if j and jc else 0
-            if (d < 250 and commun >= 0.5) or (d < 30 and c["k"] == k):
+            meme_nom = compact(nom) == compact(c["n"]) or (j and j == jc)
+            if (d < 250 and commun >= 0.5) or (d < 30 and c["k"] == k) or (meme_nom and d < 1500):
                 doublon = True
                 break
         if doublon:
@@ -212,12 +217,39 @@ def main():
             c["web"] = web
         sortie.append(c)
 
+    # Doublons dans OpenStreetMap (même nom à moins de 300 m) : on garde la fiche la plus complète
+    def score(c):
+        return (2 if c.get("oh") else 0) + (1 if c.get("tel") else 0) + (0.5 if c.get("web") else 0) + (0.2 if c.get("adr", "")[:1].isdigit() else 0)
+    gardes = []
+    for c in sorted(sortie, key=score, reverse=True):
+        if any(compact(c["n"]) == compact(g["n"]) and distance_m((c["lat"], c["lon"]), (g["lat"], g["lon"])) < 300 for g in gardes):
+            continue
+        gardes.append(c)
+    sortie[:] = gardes
+
     nb_sirene = 0
     if len(sys.argv) > 3 and Path(sys.argv[3]).exists():
         nb_sirene = ajouter_sirene(sortie, json.loads(Path(sys.argv[3]).read_text(encoding="utf-8"))["items"])
 
+    # Compléments vérifiés à la main (sante.fr, sites officiels des enseignes et des commerces) :
+    # ne remplissent que les champs vides.
+    nb_compl = 0
+    fichier_compl = RACINE / "outils" / "sources" / "complements.json"
+    if fichier_compl.exists():
+        compl = json.loads(fichier_compl.read_text(encoding="utf-8"))
+        par_id = {c["id"]: c for c in sortie}
+        for ident, champs in compl.items():
+            c = par_id.get(ident)
+            if not c:
+                continue
+            for cle in ("oh", "tel", "web"):
+                if champs.get(cle) and not c.get(cle):
+                    c[cle] = tel_fr(champs[cle]) if cle == "tel" else champs[cle]
+                    nb_compl += 1
+    print(f"{nb_compl} champs complétés depuis complements.json")
+
     sortie.sort(key=lambda c: c["n"].lower())
-    js = ("/* Commerces de Cholet — © les contributeurs d'OpenStreetMap, licence ODbL (openstreetmap.org/copyright),\n"
+    js =("/* Commerces de Cholet — © les contributeurs d'OpenStreetMap, licence ODbL (openstreetmap.org/copyright),\n"
           "   complétés par le répertoire SIRENE de l'INSEE (Licence Ouverte Etalab).\n"
           f"   Généré par outils/construire_donnees.py — {len(sortie)} commerces. */\n"
           "window.COMMERCES = " + json.dumps(sortie, ensure_ascii=False, separators=(",", ":")) + ";\n")
