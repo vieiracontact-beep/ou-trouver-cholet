@@ -174,6 +174,63 @@ def ajouter_sirene(sortie, sirene):
     return len(ajoutes)
 
 
+FAUX_POSITIFS = {"n432165008", "w164519488", "w517913497"}  # homonymes trouvés par erreur au registre
+
+
+def verifier_existence(sortie):
+    """Ne garde que les commerces dont l'existence est confirmée par une source officielle :
+    registre INSEE (établissement actif), BODACC (pas de liquidation/radiation), sante.fr ou site de l'enseigne.
+    Les autres sont écartés et listés dans outils/sources/a-confirmer.csv."""
+    src = RACINE / "outils" / "sources"
+    lire = lambda nom: json.loads((src / nom).read_text(encoding="utf-8")) if (src / nom).exists() else None
+    passe1, passe2, manuel = lire("cholet-verif.json"), lire("verif-passe2.json"), lire("verification-manuelle.json")
+    bodacc = lire("bodacc.json") or {}
+    if not (passe1 and passe2 and manuel):
+        return sortie
+    non_trouves = set(passe2["N"]) | set(passe2["F"])
+    ok_site, ok_reg, ok_sante = set(manuel["ok_site_officiel"]), set(manuel["ok_registre"]), set(manuel["ok_sante_fr"])
+    siren_de = {}
+    for i, r in passe1.items():
+        if r["t"] == "s":
+            siren_de[i] = i[1:10]
+        else:
+            actifs = [p for p in r["proches"] if p["etat"] == "A"]
+            if actifs:
+                siren_de[i] = actifs[0]["siret"][:9]
+    gardes, ecartes, fermes = [], [], []
+    for c in sortie:
+        i = c["id"]
+        if i in manuel["ferme"]:
+            fermes.append((c, manuel["ferme"][i]))
+            continue
+        siren = siren_de.get(i)
+        if siren and siren in bodacc:
+            fermes.append((c, "procédure collective / radiation au BODACC : " + bodacc[siren]))
+            continue
+        if i in ok_sante or c["k"] == "amenity=pharmacy":
+            c["v"] = "sante"
+        elif i in ok_site:
+            c["v"] = "site"
+        elif i[0] == "s" or i in siren_de or i in ok_reg or (i in passe1 and i not in non_trouves and i not in FAUX_POSITIFS):
+            c["v"] = "insee"
+        elif c.get("src") == "sante":
+            c["v"] = "sante"
+        else:
+            ecartes.append(c)
+            continue
+        if i in manuel.get("renommer", {}):
+            c["n"] = manuel["renommer"][i]
+        gardes.append(c)
+    for a in manuel.get("ajouter", []):
+        a = dict(a); a["v"] = a.get("src", "sante"); gardes.append(a)
+    lignes = ["statut;nom;type;adresse;raison"]
+    lignes += [f"ferme;{c['n']};{c['k']};{c.get('adr','')};{r}" for c, r in fermes]
+    lignes += [f"a confirmer;{c['n']};{c['k']};{c.get('adr','')};aucune source officielle trouvée" for c in ecartes]
+    (src / "a-confirmer.csv").write_text("\n".join(lignes) + "\n", encoding="utf-8")
+    print(f"Vérification : {len(gardes)} confirmés, {len(fermes)} fermés retirés, {len(ecartes)} non confirmés mis de côté")
+    return gardes
+
+
 def main():
     brut = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     adresses = {}
@@ -247,6 +304,8 @@ def main():
                     c[cle] = tel_fr(champs[cle]) if cle == "tel" else champs[cle]
                     nb_compl += 1
     print(f"{nb_compl} champs complétés depuis complements.json")
+
+    sortie[:] = verifier_existence(sortie)
 
     sortie.sort(key=lambda c: c["n"].lower())
     js =("/* Commerces de Cholet — © les contributeurs d'OpenStreetMap, licence ODbL (openstreetmap.org/copyright),\n"

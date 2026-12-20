@@ -164,6 +164,8 @@ button { font: inherit; cursor: pointer; }
 .horaires td:last-child { text-align: right; }
 .horaires tr.aujourdhui td { font-weight: 700; color: var(--rouge-fonce); }
 .signaler { font-size: 14px; color: var(--encre-2); }
+.verifie { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: #1d6b3a; margin: 0; }
+.verifie svg { flex: none; width: 16px; height: 16px; margin-top: 2px; }
 
 /* Rayons */
 .section { padding: 56px 0; }

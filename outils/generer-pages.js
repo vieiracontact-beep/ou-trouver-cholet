@@ -79,7 +79,7 @@ ${corps}
     <div class="conteneur">
       <div class="bas" style="border:0;padding:0">
         <span><a href="${r}">Accueil</a> · <a href="${r}produits/">Tous les produits</a> · <a href="${r}ouvert-le-dimanche.html">Ouvert le dimanche</a> · <a href="${r}marches.html">Marchés</a> · <a href="${r}fabrique-a-cholet.html">Fabriqué à Cholet</a> · <a href="${r}mentions-legales.html">Mentions légales</a></span>
-        <span>Données : © contributeurs <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL) et SIRENE (INSEE, Licence Ouverte) · Site créé par ASAS Service</span>
+        <span>Données : © contributeurs <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL) et SIRENE (INSEE, Licence Ouverte), commerces vérifiés auprès de l'INSEE, du BODACC et de sante.fr · Site créé par ASAS Service</span>
       </div>
     </div>
   </footer>
