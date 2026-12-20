@@ -90,6 +90,7 @@ button { font: inherit; cursor: pointer; }
 
 .suggestions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; max-width: 760px; }
 .suggestions p { margin: 0 6px 0 0; font-size: 14px; color: rgba(255, 255, 255, .8); align-self: center; }
+@media (max-width: 560px) { .suggestions button:nth-of-type(n+5), .suggestions a:nth-of-type(n+5) { display: none; } }
 .puce { border: 1px solid rgba(255, 255, 255, .45); background: rgba(255, 255, 255, .08); color: var(--blanc); border-radius: 999px; padding: 6px 13px; font-size: 14px; }
 .puce:hover { background: var(--blanc); color: var(--rouge-fonce); }
 
