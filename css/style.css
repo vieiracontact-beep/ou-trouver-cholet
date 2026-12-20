@@ -50,9 +50,7 @@ button { font: inherit; cursor: pointer; }
 .logo-texte strong em { font-style: normal; color: var(--rouge); }
 .nav { display: flex; gap: 6px; }
 .nav a { text-decoration: none; color: var(--encre); font-weight: 500; font-size: 15px; padding: 8px 12px; border-radius: 999px; }
-.nav a:hover { background: var(--lin-2); }
 .nav a.cta { background: var(--encre); color: var(--lin); }
-.nav a.cta:hover { background: var(--rouge-fonce); }
 .nav a.cta .court { display: none; }
 
 /* Accueil : le mouchoir */
@@ -83,16 +81,15 @@ button { font: inherit; cursor: pointer; }
 .recherche label { display: flex; align-items: center; gap: 10px; flex: 1; padding: 0 8px 0 14px; color: var(--encre); min-width: 0; }
 .recherche label span { font-family: var(--titre); font-size: clamp(18px, 2.4vw, 22px); font-weight: 600; color: var(--rouge); white-space: nowrap; }
 .recherche input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: clamp(17px, 2.2vw, 20px); padding: 14px 0; color: var(--encre); background: transparent; }
+.recherche:focus-within { box-shadow: 0 0 0 3px var(--or), 0 6px 24px rgba(74, 8, 18, .3); }
 .recherche input::placeholder { color: #a3958a; }
 .recherche button { border: 0; background: var(--encre); color: var(--blanc); font-weight: 600; border-radius: 9px; padding: 0 22px; display: flex; align-items: center; gap: 8px; font-size: 16px; white-space: nowrap; }
-.recherche button:hover { background: var(--rouge-nuit); }
 .recherche button svg { width: 18px; height: 18px; }
 
 .suggestions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; max-width: 760px; }
 .suggestions p { margin: 0 6px 0 0; font-size: 14px; color: rgba(255, 255, 255, .8); align-self: center; }
 @media (max-width: 560px) { .suggestions button:nth-of-type(n+5), .suggestions a:nth-of-type(n+5) { display: none; } }
 .puce { border: 1px solid rgba(255, 255, 255, .45); background: rgba(255, 255, 255, .08); color: var(--blanc); border-radius: 999px; padding: 6px 13px; font-size: 14px; }
-.puce:hover { background: var(--blanc); color: var(--rouge-fonce); }
 
 .chiffres { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 22px 4px 0; color: var(--encre-2); font-size: 14px; }
 .chiffres b { color: var(--encre); font-family: var(--titre); font-size: 18px; }
@@ -125,12 +122,13 @@ button { font: inherit; cursor: pointer; }
 .groupe-titre small { text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--encre-2); }
 
 .commerce { position: relative; background: var(--blanc); border: 1px solid var(--lin-3); border-radius: var(--rayon); padding: 16px 18px 16px 62px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; transition: border-color .15s, box-shadow .15s; }
-.commerce:hover, .commerce.actif { border-color: var(--rouge); box-shadow: var(--ombre); }
+.commerce.actif { border-color: var(--rouge); box-shadow: var(--ombre); }
 .numero { position: absolute; left: 18px; top: 18px; width: 30px; height: 30px; border-radius: 50% 50% 50% 4px; background: var(--rouge); color: var(--blanc); font-weight: 700; font-size: 14px; display: grid; place-items: center; transform: rotate(-45deg); margin-top: 2px; }
 .numero span { transform: rotate(45deg); }
 .commerce h3 { margin: 0; font-family: var(--titre); font-weight: 600; font-size: 20px; line-height: 1.2; }
 .commerce h3 button { all: unset; cursor: pointer; }
-.commerce h3 button:hover { text-decoration: underline; text-decoration-color: var(--rouge); text-underline-offset: 3px; }
+.commerce h3 button:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; border-radius: 4px; }
+.commerce { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; color: var(--encre-2); }
 .meta .type { color: var(--rouge-fonce); font-weight: 600; }
 .etat { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
@@ -140,23 +138,20 @@ button { font: inherit; cursor: pointer; }
 .etat.bientot { color: var(--ambre); }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .btn { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; border-radius: 9px; padding: 8px 13px; font-size: 14px; font-weight: 600; border: 1px solid var(--lin-3); color: var(--encre); background: var(--lin); }
-.btn:hover { border-color: var(--encre); }
 .btn svg { width: 16px; height: 16px; }
 .btn.plein { background: var(--rouge); border-color: var(--rouge); color: var(--blanc); }
-.btn.plein:hover { background: var(--rouge-fonce); }
 
 .vide { background: var(--blanc); border: 1px dashed var(--lin-3); border-radius: var(--rayon); padding: 24px; color: var(--encre-2); }
 .plus { justify-self: start; }
 
 /* Fiche détaillée */
 .fiche-fond { position: fixed; inset: 0; background: rgba(31, 26, 23, .45); z-index: 90; }
-.fiche { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100%); background: var(--lin); z-index: 100; overflow-y: auto; box-shadow: -10px 0 40px rgba(0, 0, 0, .2); animation: glisse .2s ease-out; }
+.fiche { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100%); background: var(--lin); z-index: 100; overflow-y: auto; overscroll-behavior: contain; box-shadow: -10px 0 40px rgba(0, 0, 0, .2); animation: glisse .2s ease-out; }
 @keyframes glisse { from { transform: translateX(30px); opacity: 0; } }
 .fiche-tete { background: var(--rouge); color: var(--blanc); padding: 22px 22px 24px; position: relative; }
 .fiche-tete p { margin: 0 0 6px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: rgba(255, 255, 255, .85); }
 .fiche-tete h2 { margin: 0; font-family: var(--titre); font-weight: 600; font-size: 28px; line-height: 1.15; padding-right: 36px; }
 .fermer { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .18); color: var(--blanc); display: grid; place-items: center; }
-.fermer:hover { background: rgba(255, 255, 255, .3); }
 .fiche-corps { padding: 20px 22px 32px; display: grid; gap: 18px; }
 .bloc h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--encre-2); margin: 0 0 8px; }
 .bloc p { margin: 0; }
@@ -175,7 +170,6 @@ button { font: inherit; cursor: pointer; }
 .section-tete p { margin: 0; color: var(--encre-2); max-width: 60ch; }
 .rayons { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
 .rayon { text-align: left; border: 1px solid var(--lin-3); background: var(--blanc); border-radius: var(--rayon); padding: 18px; display: grid; gap: 10px; color: var(--encre); transition: transform .15s, border-color .15s, box-shadow .15s; }
-.rayon:hover { transform: translateY(-2px); border-color: var(--rouge); box-shadow: var(--ombre); }
 .rayon-icone { width: 44px; height: 44px; border-radius: 10px; background: #fbe4e8; color: var(--rouge); display: grid; place-items: center; }
 .rayon-icone svg { width: 24px; height: 24px; }
 .rayon strong { font-size: 17px; }
@@ -287,7 +281,6 @@ button { font: inherit; cursor: pointer; }
 .page .carte-blanche h3 { margin: 0 0 6px; font-size: 17px; }
 .liens-produits { display: flex; flex-wrap: wrap; gap: 8px; }
 .liens-produits a { text-decoration: none; background: var(--blanc); border: 1px solid var(--lin-3); border-radius: 999px; padding: 6px 13px; font-size: 14px; color: var(--encre); }
-.liens-produits a:hover { border-color: var(--rouge); color: var(--rouge-fonce); }
 .tableau { width: 100%; border-collapse: collapse; background: var(--blanc); border-radius: var(--rayon); overflow: hidden; border: 1px solid var(--lin-3); }
 .tableau th, .tableau td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--lin-3); vertical-align: top; }
 .tableau th { background: var(--lin-2); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--encre-2); }
@@ -325,3 +318,68 @@ button { font: inherit; cursor: pointer; }
 }
 [hidden] { display: none !important; }
 #pratique .rayons { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+
+/* Survols : seulement avec une souris (sur écran tactile, :hover reste « collé » après un appui) */
+@media (hover: hover) {
+  .nav a:hover { background: var(--lin-2); }
+  .nav a.cta:hover { background: var(--rouge-fonce); }
+  .recherche button:hover { background: var(--rouge-nuit); }
+  .puce:hover { background: var(--blanc); color: var(--rouge-fonce); }
+  .commerce h3 button:hover { text-decoration: underline; text-decoration-color: var(--rouge); text-underline-offset: 3px; }
+  .btn:hover { border-color: var(--encre); }
+  .btn.plein:hover { background: var(--rouge-fonce); }
+  .fermer:hover { background: rgba(255, 255, 255, .3); }
+  .rayon:hover { transform: translateY(-2px); border-color: var(--rouge); box-shadow: var(--ombre); }
+  .liens-produits a:hover { border-color: var(--rouge); color: var(--rouge-fonce); }
+  .commerce:hover { border-color: var(--rouge); box-shadow: var(--ombre); }
+}
+
+/* Recherche rapide en tête des résultats */
+.recherche-mini { display: flex; gap: 6px; background: var(--blanc); border: 1px solid var(--lin-3); border-radius: 12px; padding: 5px; max-width: 560px; margin: 18px 0 18px; }
+.recherche-mini:focus-within { box-shadow: 0 0 0 3px var(--or); border-color: transparent; }
+.recherche-mini input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 17px; padding: 8px 10px; background: transparent; color: var(--encre); }
+.recherche-mini button { border: 0; border-radius: 8px; background: var(--encre); color: var(--blanc); font-weight: 600; padding: 0 16px; display: inline-flex; align-items: center; gap: 6px; }
+.recherche-mini button svg { width: 16px; height: 16px; }
+.info-loc { margin: 0 0 12px; font-size: 14px; color: var(--rouge-fonce); }
+.vide .puces-vide { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.vide .puces-vide button, .vide .puces-vide a { border: 1px solid var(--lin-3); background: var(--lin); color: var(--encre); border-radius: 999px; padding: 6px 13px; font-size: 14px; text-decoration: none; }
+
+/* Défilement horizontal : un fondu indique qu'il y a la suite */
+.types.deborde { mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); }
+
+/* Accueil : panneau « En ce moment » (grands écrans) */
+.maintenant { display: none; }
+@media (min-width: 1000px) {
+  .mouchoir { display: grid; grid-template-columns: minmax(0, 1fr) 290px; column-gap: 48px; }
+  .mouchoir > :not(.maintenant) { grid-column: 1; }
+  .maintenant { display: grid; gap: 4px; grid-column: 2; grid-row: 1 / span 4; align-self: center; background: rgba(74, 8, 18, .35); border: 1px solid rgba(255, 255, 255, .25); border-radius: 12px; padding: 22px; }
+  .maintenant .gros { font-family: var(--titre); font-size: 54px; font-weight: 600; line-height: 1; }
+  .maintenant p { margin: 0 0 12px; color: rgba(255, 255, 255, .88); }
+  .maintenant a { color: var(--blanc); font-weight: 600; text-decoration: none; display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px solid rgba(255, 255, 255, .2); }
+  .maintenant a span { opacity: .7; }
+}
+@media (hover: hover) { .maintenant a:hover { text-decoration: underline; } .recherche-mini button:hover { background: var(--rouge-nuit); } }
+
+/* Tablette et téléphone : en-tête sur deux lignes, tous les liens accessibles */
+.nav a, .logo-texte { white-space: nowrap; }
+.bascule { white-space: nowrap; }
+@media (max-width: 900px) {
+  .entete { position: static; }
+  .entete .conteneur { flex-wrap: wrap; height: auto; padding: 10px 0 0; row-gap: 6px; }
+  .nav { order: 3; width: calc(100% + 40px); margin: 0 -20px; padding: 0 20px 10px; overflow-x: auto; scrollbar-width: none; gap: 4px;
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a, .nav a:not(.cta) { display: inline-block; flex: none; padding: 7px 12px; font-size: 14px; background: var(--lin-2); }
+  .nav a.cta { order: 9; }
+  .nav a.cta .long { display: inline; } .nav a.cta .court { display: none; }
+}
+@media (max-width: 640px) {
+  .bascule .long { display: none; }
+  .bascule { padding: 8px 12px; }
+  .res-tete h2 { font-size: 24px; }
+  .nav a.cta .long { display: none; } .nav a.cta .court { display: inline; }
+}
+@media (max-width: 420px) {
+  .recherche-mini button { padding: 0 12px; }
+  .recherche-mini button .txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}

@@ -64,6 +64,7 @@ ${jsonld.map(j => `  <script type="application/ld+json">${JSON.stringify(j)}</sc
         <span class="logo-texte"><small>Où trouver</small><strong>à <em>Cholet</em></strong></span>
       </a>
       <nav class="nav" aria-label="Menu principal">
+        <a href="${r}ouvert-maintenant.html">Ouvert maintenant</a>
         <a href="${r}produits/">Produits</a>
         <a href="${r}bons-plans.html">Bons plans</a>
         <a class="cta" href="${r}"><span class="long">Rechercher un produit</span><span class="court">Rechercher</span></a>

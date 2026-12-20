@@ -58,6 +58,16 @@
       rayons.appendChild(b);
     }
 
+    $("#form-mini").addEventListener("submit", e => {
+      e.preventDefault();
+      const q = $("#q2").value.trim();
+      if (q) lancer(q);
+    });
+    const ouverts = C.filter(c => statutDe(c).etat === "ouvert").length;
+    $("#maintenant").innerHTML = (ouverts ? `<p class="gros">${ouverts}</p><p>${ouverts > 1 ? "commerces ouverts" : "commerce ouvert"} à Cholet en ce moment</p>` : `<p class="gros" style="font-size:34px">Tout est fermé</p><p>pour le moment à Cholet.</p>`) + `
+      <a href="ouvert-maintenant.html">${ouverts ? "Voir les commerces ouverts" : "Voir qui ouvre en premier"} <span>→</span></a>
+      <a href="ouvert-le-dimanche.html">Ouvert le dimanche <span>→</span></a>
+      <a href="marches.html">Les marchés de la semaine <span>→</span></a>`;
     $("#form-recherche").addEventListener("submit", e => {
       e.preventDefault();
       const q = $("#q").value.trim();
@@ -77,17 +87,19 @@
   function basculerProche() {
     const btn = $("#f-proche");
     if (etat.position) { etat.position = null; btn.setAttribute("aria-pressed", "false"); afficher(); return; }
-    if (!navigator.geolocation) { alert("La localisation n'est pas disponible sur cet appareil."); return; }
-    btn.disabled = true;
+    if (!navigator.geolocation) { messageLoc("La localisation n'est pas disponible sur cet appareil."); return; }
+    btn.disabled = true; messageLoc("");
     navigator.geolocation.getCurrentPosition(p => {
       etat.position = [p.coords.latitude, p.coords.longitude];
       btn.disabled = false; btn.setAttribute("aria-pressed", "true"); afficher();
-    }, () => { btn.disabled = false; alert("Impossible de vous localiser. Vérifiez l'autorisation de localisation du navigateur."); }, { timeout: 10000 });
+    }, () => { btn.disabled = false; messageLoc("Impossible de vous localiser. Autorisez la localisation pour ce site dans votre navigateur, puis réessayez."); }, { timeout: 10000 });
   }
+
+  function messageLoc(t) { const m = $("#info-loc"); m.textContent = t; m.hidden = !t; }
 
   // --- Recherche ---
   function lancer(q, pousser = true) {
-    $("#q").value = q;
+    $("#q").value = q; $("#q2").value = q;
     etat.res = window.Recherche.rechercher(q, C);
     etat.res.mode = "recherche";
     etat.typeActif = null; etat.visibles = PAR_PAGE;
@@ -107,7 +119,7 @@
       types: types.filter(nb).map((cle, i) => ({ cle, poids: 1 - i * 0.01, libelle: libelleType(cle) })),
       commerces: C.filter(c => types.includes(c.k)),
     };
-    etat.typeActif = null; etat.visibles = PAR_PAGE;
+    etat.typeActif = null; etat.visibles = PAR_PAGE; $("#q2").value = "";
     if (pousser) nav("?rayon=" + cle);
     document.title = r.nom + " à Cholet — Où trouver à Cholet";
     afficher(true);
@@ -174,13 +186,20 @@
       ? `<button class="type-btn" type="button" aria-pressed="${!etat.typeActif}" data-type="">Tous<b>${r.parNom.length + r.commerces.length}</b></button>` +
         typesAff.map(t => `<button class="type-btn" type="button" aria-pressed="${etat.typeActif === t.cle}" data-type="${t.cle}">${echapper(t.libelle)}<b>${comptes[t.cle]}</b></button>`).join("")
       : "";
+    const tb = $("#types"); requestAnimationFrame(() => tb.classList.toggle("deborde", tb.scrollWidth > tb.clientWidth + 2));
+    tb.onscroll = () => tb.classList.toggle("deborde", tb.scrollLeft + tb.clientWidth < tb.scrollWidth - 4);
     $("#types").querySelectorAll(".type-btn").forEach(b => b.addEventListener("click", () => { etat.typeActif = b.dataset.type || null; etat.visibles = PAR_PAGE; afficher(); }));
 
     // Liste
     const liste = $("#liste");
     const affiches = tous.slice(0, etat.visibles);
     if (!total) {
-      liste.innerHTML = `<div class="vide"><strong>Rien pour l'instant.</strong><p>${etat.ouvert ? "Aucun de ces commerces n'est ouvert en ce moment. Retirez le filtre « Ouvert maintenant »." : "Essayez un autre mot, plus simple ou plus général (par exemple « vaisselle » plutôt que « mug à motif »)."}</p></div>`;
+      liste.innerHTML = etat.ouvert
+        ? `<div class="vide"><strong>Aucun de ces commerces n'est ouvert en ce moment.</strong><div class="puces-vide"><button type="button" id="vide-tous">Afficher aussi les commerces fermés</button></div></div>`
+        : `<div class="vide"><strong>Aucun commerce trouvé pour ce mot.</strong><p>Essayez un mot plus simple ou plus général, par exemple « vaisselle » plutôt que « mug à motif ».</p><div class="puces-vide">${window.CONFIG.suggestions.slice(0, 4).map(x => `<button type="button" data-essai="${echapper(x)}">${echapper(x)}</button>`).join("")}<a href="#rayons">Parcourir les rayons</a></div></div>`;
+      const tousBtn = $("#vide-tous");
+      if (tousBtn) tousBtn.addEventListener("click", () => { etat.ouvert = false; $("#f-ouvert").setAttribute("aria-pressed", "false"); afficher(); });
+      liste.querySelectorAll("[data-essai]").forEach(b => b.addEventListener("click", () => lancer(b.dataset.essai)));
     } else {
       let html = "", groupe = null, n = 0;
       const parNom = new Set(r.parNom.map(c => c.id));
@@ -199,6 +218,7 @@
       liste.querySelectorAll("[data-fiche]").forEach(b => b.addEventListener("click", () => ouvrirFiche(C.find(x => x.id === b.dataset.fiche))));
       liste.querySelectorAll(".commerce").forEach(el => {
         el.addEventListener("mouseenter", () => surligner(el.dataset.id));
+        el.addEventListener("click", e => { if (e.target.closest("a, button")) return; ouvrirFiche(C.find(x => x.id === el.dataset.id)); });
       });
       const plus = $("#voir-plus");
       if (plus) plus.addEventListener("click", () => { etat.visibles += PAR_PAGE; afficher(); });
@@ -222,7 +242,7 @@
         ${c.tel ? `<a class="btn plein" href="${telLien(c.tel)}" data-suivi="appel" data-id="${c.id}">${ic("phone")}Appeler</a>` : ""}
         <a class="btn" href="${itineraire(c)}" target="_blank" rel="noopener" data-suivi="itineraire" data-id="${c.id}">${ic("route")}Itinéraire</a>
         ${c.web ? `<a class="btn" href="${echapper(c.web)}" target="_blank" rel="noopener nofollow" data-suivi="site" data-id="${c.id}">${ic("globe")}Site</a>` : ""}
-        <button class="btn" type="button" data-fiche="${c.id}">${ic("clock")}Horaires et infos</button>
+        <button class="btn" type="button" data-fiche="${c.id}">${ic("clock")}Voir la fiche</button>
       </div>
     </article>`;
   }

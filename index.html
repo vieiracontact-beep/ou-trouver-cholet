@@ -27,6 +27,7 @@
         <span class="logo-texte"><small>Où trouver</small><strong>à <em>Cholet</em></strong></span>
       </a>
       <nav class="nav" aria-label="Menu principal">
+        <a href="ouvert-maintenant.html">Ouvert maintenant</a>
         <a href="produits/">Produits</a>
         <a href="bons-plans.html">Bons plans</a>
         <a href="fabrique-a-cholet.html">Fabriqué à Cholet</a>
@@ -41,6 +42,7 @@
         <div class="mouchoir">
           <p class="surtitre">Le guide des commerces choletais</p>
           <h1 id="titre-accueil">Ce que vous cherchez existe <em>à Cholet.</em></h1>
+          <aside class="maintenant" id="maintenant" aria-label="En ce moment à Cholet"></aside>
           <form class="recherche" id="form-recherche" role="search">
             <label for="q">
               <span>Je recherche</span>
@@ -58,13 +60,19 @@
 
     <section class="resultats" id="resultats" hidden aria-live="polite">
       <div class="conteneur">
+        <form class="recherche-mini" id="form-mini" role="search">
+          <label class="sr-only" for="q2">Modifier la recherche</label>
+          <input id="q2" type="search" autocomplete="off" placeholder="un verre à bière, une clé…" enterkeyhint="search">
+          <button type="submit"><span data-icone="search"></span><span class="txt">Rechercher</span></button>
+        </form>
+        <p class="info-loc" id="info-loc" role="status" hidden></p>
         <div class="res-tete">
           <div>
             <h2 id="res-titre"></h2>
             <p class="compris" id="res-compris"></p>
           </div>
           <div class="outils">
-            <button class="bascule" id="f-ouvert" aria-pressed="false" type="button"><span data-icone="clock"></span>Ouvert maintenant</button>
+            <button class="bascule" id="f-ouvert" aria-pressed="false" type="button"><span data-icone="clock"></span><span>Ouvert<span class="long"> maintenant</span></span></button>
             <button class="bascule" id="f-proche" aria-pressed="false" type="button"><span data-icone="locate"></span>Près de moi</button>
             <button class="bascule bouton-carte" id="f-carte" aria-pressed="false" type="button"><span data-icone="map"></span>Carte</button>
           </div>
