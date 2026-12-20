@@ -172,7 +172,7 @@ button { font: inherit; cursor: pointer; }
 .section-tete h2 { font-family: var(--titre); font-size: clamp(26px, 3.6vw, 38px); font-weight: 600; margin: 0 0 6px; letter-spacing: -.01em; }
 .section-tete p { margin: 0; color: var(--encre-2); max-width: 60ch; }
 .rayons { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
-.rayon { text-align: left; border: 1px solid var(--lin-3); background: var(--blanc); border-radius: var(--rayon); padding: 18px; display: grid; gap: 10px; color: var(--encre); transition: transform .15s, border-color .15s, box-shadow .15s; }
+.rayon { text-align: left; border: 1px solid var(--lin-3); background: var(--blanc); border-radius: var(--rayon); padding: 18px; display: grid; gap: 10px; align-content: start; color: var(--encre); transition: transform .15s, border-color .15s, box-shadow .15s; }
 .rayon-icone { width: 44px; height: 44px; border-radius: 10px; background: #fbe4e8; color: var(--rouge); display: grid; place-items: center; }
 .rayon-icone svg { width: 24px; height: 24px; }
 .rayon strong { font-size: 17px; }
@@ -386,4 +386,45 @@ button { font: inherit; cursor: pointer; }
 @media (max-width: 420px) {
   .recherche-mini button { padding: 0 12px; }
   .recherche-mini button .txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* ===== Animations (toutes coupées si le téléphone demande moins d'animations) ===== */
+:root { --sortie: cubic-bezier(.2, .8, .2, 1); }
+
+/* Arrivée sur l'accueil : le titre, la recherche puis les exemples montent doucement */
+.mouchoir .surtitre, .mouchoir h1, .mouchoir .recherche, .mouchoir .suggestions, .maintenant { animation: monte .6s var(--sortie) both; }
+.mouchoir h1 { animation-delay: .06s; }
+.mouchoir .recherche { animation-delay: .14s; }
+.mouchoir .suggestions { animation-delay: .22s; }
+.maintenant { animation-delay: .3s; }
+@keyframes monte { from { opacity: 0; transform: translateY(14px); } }
+
+/* Résultats : les cartes arrivent l'une après l'autre */
+.liste .commerce, .liste .groupe-titre { animation: monte .4s var(--sortie) both; animation-delay: calc(min(var(--i, 0), 8) * 40ms); }
+
+/* Sections qui apparaissent au défilement */
+.js .apparait { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--sortie), transform .6s var(--sortie); transition-delay: calc(var(--i, 0) * 60ms); }
+.js .apparait.vu { opacity: 1; transform: none; }
+
+/* Retour au toucher : les boutons s'enfoncent légèrement */
+.btn, .bascule, .type-btn, .puce, .recherche button, .recherche-mini button, .nav a { transition: transform .12s ease-out, background-color .15s, border-color .15s, color .15s; }
+.btn:active, .bascule:active, .type-btn:active, .puce:active, .recherche button:active, .recherche-mini button:active, .nav a:active, .rayon:active { transform: scale(.97); }
+
+/* Fond de la fiche en fondu */
+.fiche-fond { animation: fondu .2s ease-out; }
+@keyframes fondu { from { opacity: 0; } }
+
+/* Le mouchoir du bandeau flotte doucement */
+.mini-mouchoir { animation: flotte 7s ease-in-out infinite; }
+@keyframes flotte { 0%, 100% { transform: rotate(-6deg) translateY(0); } 50% { transform: rotate(-3deg) translateY(-10px); } }
+
+/* Téléphone : cartes de rubriques sur deux colonnes, plus compactes */
+@media (max-width: 640px) {
+  .rayons, #pratique .rayons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .rayon { padding: 14px; gap: 8px; }
+  .rayon-icone { width: 38px; height: 38px; }
+  .rayon-icone svg { width: 20px; height: 20px; }
+  .rayon strong { font-size: 15px; line-height: 1.25; }
+  .rayon small { font-size: 13px; line-height: 1.35; }
+  .section { padding: 40px 0; }
 }

@@ -36,6 +36,23 @@
   }
 
   // --- Accueil ---
+  function compter(el, fin) {
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches || fin < 2) return;
+    const t0 = performance.now(), d = 900;
+    const pas = t => { const p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(fin * e); if (p < 1) requestAnimationFrame(pas); };
+    requestAnimationFrame(pas);
+  }
+
+  function animerAccueil() {
+    compter($("#maintenant .gros"), parseInt(($("#maintenant .gros") || {}).textContent, 10));
+    document.querySelectorAll("#chiffres b").forEach(b => { const n = parseInt(b.textContent, 10); if (n < 10000) compter(b, n); });
+    if (!("IntersectionObserver" in window)) return;
+    document.documentElement.classList.add("js");
+    const cibles = document.querySelectorAll(".section-tete, .rayons > *, .etape, .pro, .bandeau .conteneur > *");
+    const obs = new IntersectionObserver(entrees => entrees.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vu"); obs.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    cibles.forEach(el => { el.classList.add("apparait"); const frere = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0; el.style.setProperty("--i", Math.min(frere, 6)); obs.observe(el); });
+  }
+
   function initAccueil() {
     const sug = $("#suggestions");
     window.CONFIG.suggestions.forEach(s => {
@@ -215,6 +232,7 @@
       }
       if (total > affiches.length) html += `<button class="btn plus" id="voir-plus" type="button">Voir ${Math.min(PAR_PAGE, total - affiches.length)} commerces de plus</button>`;
       liste.innerHTML = html;
+      [...liste.children].forEach((el, i) => el.style.setProperty("--i", i));
       liste.querySelectorAll("[data-fiche]").forEach(b => b.addEventListener("click", () => ouvrirFiche(C.find(x => x.id === b.dataset.fiche))));
       liste.querySelectorAll(".commerce").forEach(el => {
         el.addEventListener("mouseenter", () => surligner(el.dataset.id));
@@ -363,6 +381,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     poserIcones();
     initAccueil();
+    animerAccueil();
     lireURL();
     suivi.bonsPlans().then(liste => {
       plans = new Map(liste.map(p => [p.commerce_id, p]));
