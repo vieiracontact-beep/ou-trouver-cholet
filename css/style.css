@@ -321,3 +321,4 @@ button { font: inherit; cursor: pointer; }
   .page { padding: 0; }
 }
 [hidden] { display: none !important; }
+#pratique .rayons { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
