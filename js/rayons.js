@@ -200,6 +200,7 @@ window.FAMILLES = {
   montres: ["shop=watches", "shop=jewelry"],
   couture: ["shop=sewing", "shop=fabric", "shop=craft"],
   tissu: ["shop=fabric", "shop=sewing", "shop=interior_decoration"],
+  tapisserie: ["shop=interior_decoration", "shop=doityourself", "shop=fabric", "shop=furniture"],
   retouche: ["craft=dressmaker", "shop=sewing", "shop=dry_cleaning"],
   cordonnerie: ["craft=shoemaker", "shop=shoes"],
   cles: ["craft=shoemaker", "shop=hardware", "craft=metal_construction", "shop=doityourself"],
@@ -321,6 +322,7 @@ bijoux: bijou, bijoux, bague, bagues, alliance, alliances, bague de fiancailles,
 montres: montre, montres, pile de montre, bracelet de montre, changement de pile, reparation montre, horloger, horlogerie, reveil, pendule
 couture: mercerie, fil, fils, aiguille, aiguilles, bouton, boutons, fermeture eclair, fermeture a glissiere, ruban, elastique, laine, tricot, crochet, patron, machine a coudre, ecusson, biais, dentelle
 tissu: tissu, tissus, coupon, toile, coton, lin, velours, tissu d ameublement, simili cuir, polaire, wax, tissu au metre
+tapisserie: tapisserie, tapisseries, tapissier, tapissiere, tapissier decorateur, papier peint, papiers peints, revetement mural, toile de jouy, tenture, refection de fauteuil, refaire un fauteuil, garnissage, frise murale
 retouche: retouche, retouches, ourlet, ourlets, retouche pantalon, raccourcir pantalon, couturiere, couturier, reparation vetement, changer fermeture eclair, ajuster robe, retouche robe de mariee
 cordonnerie: cordonnier, cordonnerie, ressemelage, talon, reparation chaussures, reparation sac, entretien cuir
 cles: cle, cles, double de cle, double de cles, copie de cle, cle minute, cle de voiture, badge, badge immeuble, bip portail, telecommande portail, plaque gravee, tampon encreur, gravure plaque
