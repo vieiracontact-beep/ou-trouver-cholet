@@ -1,10 +1,17 @@
 """Construit data/commerces.js à partir de l'export OpenStreetMap (et des adresses retrouvées).
 
-Usage : python3 outils/construire_donnees.py chemin/cholet-commerces-osm.json [chemin/cholet-adresses.json]
+Usage : python3 outils/construire_donnees.py osm.json [adresses.json] [sirene.json]
+
+- osm.json      : export OpenStreetMap (commerces de Cholet)
+- adresses.json : adresses retrouvées pour les commerces OSM sans adresse
+- sirene.json   : établissements actifs du répertoire SIRENE (INSEE, Licence Ouverte),
+                  ajoutés quand ils ne sont pas déjà dans OpenStreetMap
 """
 import json
+import math
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -31,6 +38,135 @@ def site(w):
     if not re.match(r"^https?://", w):
         w = "https://" + w
     return w
+
+
+# Code d'activité (NAF) -> type de commerce
+NAF = {
+    "47.11B": "shop=convenience", "47.11C": "shop=convenience", "47.11D": "shop=supermarket", "47.11E": "shop=general",
+    "47.11F": "shop=supermarket", "47.19A": "shop=general", "47.19B": "shop=variety_store", "47.21Z": "shop=greengrocer",
+    "47.22Z": "shop=butcher", "47.23Z": "shop=seafood", "47.24Z": "shop=bakery", "10.71C": "shop=bakery", "10.71D": "shop=pastry",
+    "10.13B": "shop=butcher", "47.25Z": "shop=alcohol", "47.26Z": "shop=tobacco", "47.29Z": "shop=deli", "47.30Z": "amenity=fuel",
+    "47.41Z": "shop=computer", "47.42Z": "shop=mobile_phone", "47.43Z": "shop=electronics", "47.51Z": "shop=fabric",
+    "47.52A": "shop=hardware", "47.52B": "shop=doityourself", "47.53Z": "shop=flooring", "47.54Z": "shop=appliance",
+    "47.59A": "shop=furniture", "47.59B": "shop=interior_decoration", "47.61Z": "shop=books", "47.62Z": "shop=newsagent",
+    "47.63Z": "shop=music", "47.64Z": "shop=sports", "47.65Z": "shop=toys", "47.71Z": "shop=clothes", "47.72A": "shop=shoes",
+    "47.72B": "shop=leather", "47.73Z": "amenity=pharmacy", "47.74Z": "shop=medical_supply", "47.75Z": "shop=cosmetics",
+    "47.76Z": "shop=florist", "47.77Z": "shop=jewelry", "47.78A": "shop=optician", "47.78C": "shop=gift", "47.79Z": "shop=second_hand",
+    "45.11Z": "shop=car", "45.20A": "shop=car_repair", "45.20B": "shop=car_repair", "45.32Z": "shop=car_parts", "45.40Z": "shop=motorcycle",
+    "95.23Z": "craft=shoemaker", "95.25Z": "shop=watches", "95.12Z": "craft=electronics_repair", "95.11Z": "craft=electronics_repair",
+    "95.21Z": "craft=electronics_repair", "95.22Z": "shop=repair", "95.29Z": "shop=repair", "96.01B": "shop=dry_cleaning",
+    "96.02A": "shop=hairdresser", "96.02B": "shop=beauty", "96.03Z": "shop=funeral_directors", "74.20Z": "craft=photographer",
+    "79.11Z": "shop=travel_agency", "77.29Z": "shop=rental", "77.32Z": "shop=tool_hire",
+}
+PETITS = {"de", "du", "des", "la", "le", "les", "et", "a", "à", "au", "aux", "en", "sur", "d", "l"}
+EXCLUS = re.compile(r"\b(SCI|HOLDING|SOCIETE CIVILE|SARL FAMILIALE|GIE|ASSOCIATION)\b")
+
+
+def sans_accents(t):
+    return "".join(c for c in unicodedata.normalize("NFD", t) if unicodedata.category(c) != "Mn")
+
+
+def jetons(nom):
+    t = re.sub(r"[^a-z0-9 ]", " ", sans_accents(nom.lower()))
+    vides = {"sarl", "sas", "sasu", "eurl", "sa", "snc", "et", "de", "du", "la", "le", "les", "des", "cholet", "magasin", "l", "d"}
+    return {m for m in t.split() if m not in vides and len(m) > 1}
+
+
+def joli(nom):
+    nom = re.sub(r"\s*\(.*?\)\s*", " ", nom).strip()
+    nom = re.sub(r"^(SARL|SAS|SASU|EURL|SA|SNC)\s+", "", nom, flags=re.I)
+    nom = re.sub(r"\s+(SARL|SAS|SASU|EURL|SA|SNC)$", "", nom, flags=re.I)
+    if nom.upper() != nom:
+        return nom.strip()
+    mots = []
+    for i, m in enumerate(nom.lower().split()):
+        if i and m in PETITS:
+            mots.append(m)
+        elif "'" in m:
+            a, b = m.split("'", 1)
+            mots.append(a + "'" + b.capitalize() if len(a) == 1 else m.capitalize())
+        else:
+            mots.append("-".join(x.capitalize() for x in m.split("-")))
+    return " ".join(mots)
+
+
+def adresse_sirene(a):
+    a = re.sub(r"\s+49\d{3}\s+CHOLET.*$", "", a or "").strip()
+    return joli(a) if a else ""
+
+
+def distance_m(a, b):
+    r = 6371000
+    p1, p2 = math.radians(a[0]), math.radians(b[0])
+    dp, dl = p2 - p1, math.radians(b[1] - a[1])
+    h = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * r * math.asin(math.sqrt(h))
+
+
+def type_sirene(naf, nom):
+    k = NAF.get(naf)
+    n = sans_accents(nom.lower())
+    if naf == "47.76Z":
+        if re.search(r"zoo|animal|animaux|aquarium", n):
+            return "shop=pet"
+        if re.search(r"jardi|gamm vert|truffaut|villaverde|pepinier|jardinerie", n):
+            return "shop=garden_centre"
+    for motif, cle in ((r"piscine|\bspa\b|jacuzzi", "shop=swimming_pool"), (r"audition|auditif|audio ?prothes", "shop=hearing_aids"),
+                       (r"cuisine", "shop=kitchen"), (r"literie|matelas", "shop=bed"), (r"optique|opticien|lunett", "shop=optician"),
+                       (r"pneu", "shop=car_repair"), (r"cheminee|poele|chauffage", "shop=fireplace")):
+        if re.search(motif, n) and k not in ("shop=car", "shop=motorcycle"):
+            return cle
+    if re.search(r"\bphoto", n) and k in ("shop=gift", "shop=electronics", "shop=interior_decoration"):
+        return "shop=photo"
+    if naf == "47.75Z" and re.search(r"parfum", n):
+        return "shop=perfumery"
+    if naf == "47.24Z" and re.search(r"chocolat", n):
+        return "shop=chocolate"
+    if naf == "47.29Z" and re.search(r"fromage|cremerie", n):
+        return "shop=cheese"
+    if naf == "47.25Z" and re.search(r"vin|cave|caviste", n):
+        return "shop=wine"
+    return k
+
+
+def ajouter_sirene(sortie, sirene):
+    osm = [(c, jetons(c["n"]), (c["lat"], c["lon"])) for c in sortie]
+    ajoutes = []
+    for e in sirene:
+        if not e.get("lat") or not e.get("lon") or math.isnan(e["lat"]):
+            continue
+        nom_brut = e.get("ens") or e.get("nomco") or ""
+        if not nom_brut:
+            if e.get("nj") == "1000":  # entrepreneur individuel sans enseigne : on n'affiche pas un nom de personne
+                continue
+            nom_brut = e.get("ul") or ""
+        if not nom_brut or EXCLUS.search(nom_brut.upper()):
+            continue
+        nom = joli(nom_brut)
+        k = type_sirene(e["naf"], nom)
+        if not k:
+            continue
+        pos = (e["lat"], e["lon"])
+        j = jetons(nom)
+        doublon = False
+        for c, jc, pc in osm + [(a, jetons(a["n"]), (a["lat"], a["lon"])) for a in ajoutes]:
+            d = distance_m(pos, pc)
+            if d > 400:
+                continue
+            commun = len(j & jc) / max(1, min(len(j), len(jc))) if j and jc else 0
+            if (d < 250 and commun >= 0.5) or (d < 30 and c["k"] == k):
+                doublon = True
+                break
+        if doublon:
+            continue
+        c = {"id": "s" + e["siret"], "n": nom, "k": k, "lat": round(e["lat"], 6), "lon": round(e["lon"], 6),
+             "cp": "49300", "ville": "Cholet", "src": "sirene"}
+        adr = adresse_sirene(e.get("adr"))
+        if adr:
+            c["adr"] = adr
+        ajoutes.append(c)
+    sortie.extend(ajoutes)
+    return len(ajoutes)
 
 
 def main():
@@ -76,13 +212,18 @@ def main():
             c["web"] = web
         sortie.append(c)
 
+    nb_sirene = 0
+    if len(sys.argv) > 3 and Path(sys.argv[3]).exists():
+        nb_sirene = ajouter_sirene(sortie, json.loads(Path(sys.argv[3]).read_text(encoding="utf-8"))["items"])
+
     sortie.sort(key=lambda c: c["n"].lower())
-    js = ("/* Commerces de Cholet — © les contributeurs d'OpenStreetMap, licence ODbL (openstreetmap.org/copyright).\n"
+    js = ("/* Commerces de Cholet — © les contributeurs d'OpenStreetMap, licence ODbL (openstreetmap.org/copyright),\n"
+          "   complétés par le répertoire SIRENE de l'INSEE (Licence Ouverte Etalab).\n"
           f"   Généré par outils/construire_donnees.py — {len(sortie)} commerces. */\n"
           "window.COMMERCES = " + json.dumps(sortie, ensure_ascii=False, separators=(",", ":")) + ";\n")
     (RACINE / "data" / "commerces.js").write_text(js, encoding="utf-8")
     sans_adr = sum(1 for c in sortie if "adr" not in c)
-    print(f"{len(sortie)} commerces écrits, {sans_adr} sans adresse")
+    print(f"{len(sortie)} commerces écrits ({nb_sirene} ajoutés depuis SIRENE), {sans_adr} sans adresse")
 
 
 if __name__ == "__main__":

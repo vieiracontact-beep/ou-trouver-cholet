@@ -5,6 +5,8 @@
     "quelque chose truc ou qui vend vendent cholet magasin magasins boutique boutiques ou est quel quelle " +
     "pas cher moins").split(/\s+/));
 
+  const MAX_TYPES = 4;
+
   function normaliser(s) {
     return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/['’`\-_/.,;:!?()"«»]/g, " ").replace(/\s+/g, " ").trim();
@@ -115,7 +117,11 @@
       ["shop=variety_store", "shop=supermarket", "shop=general", "shop=doityourself", "shop=mall"].forEach((t, i) => (poidsType[t] = 1 - i * 0.1));
     }
 
-    resultat.types = Object.entries(poidsType).sort((a, b) => b[1] - a[1])
+    // On ne garde que les types de commerces présents à Cholet, les plus pertinents, 4 au maximum
+    const presents = new Set(commerces.map(c => c.k));
+    const tries = Object.entries(poidsType).filter(([cle]) => presents.has(cle)).sort((a, b) => b[1] - a[1]);
+    const meilleurPoids = tries.length ? tries[0][1] : 0;
+    resultat.types = tries.filter(([, poids]) => poids >= meilleurPoids * 0.7).slice(0, MAX_TYPES)
       .map(([cle, poids]) => ({ cle, poids, libelle: (window.TYPES[cle] || [cle])[0], pourquoi: pourquoi[cle] }));
 
     const ordre = new Map(resultat.types.map((t, i) => [t.cle, i]));

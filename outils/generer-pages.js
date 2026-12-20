@@ -79,7 +79,7 @@ ${corps}
     <div class="conteneur">
       <div class="bas" style="border:0;padding:0">
         <span><a href="${r}">Accueil</a> · <a href="${r}produits/">Tous les produits</a> · <a href="${r}ouvert-le-dimanche.html">Ouvert le dimanche</a> · <a href="${r}marches.html">Marchés</a> · <a href="${r}fabrique-a-cholet.html">Fabriqué à Cholet</a> · <a href="${r}mentions-legales.html">Mentions légales</a></span>
-        <span>Données : © contributeurs <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL) · Site créé par ASAS Service</span>
+        <span>Données : © contributeurs <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL) et SIRENE (INSEE, Licence Ouverte) · Site créé par ASAS Service</span>
       </div>
     </div>
   </footer>
@@ -98,7 +98,7 @@ function carteStatique(c, r, n) {
         <h3>${esc(c.n)}</h3>
         <div class="meta"><span class="type">${esc(libelle(c.k))}</span>${c.oh ? `<span class="etat-live" data-oh="${esc(c.oh)}"></span>` : ""}</div>
         <div class="meta">${esc(adresse(c))}</div>
-        ${h ? `<div class="meta">${esc(h)}</div>` : ""}
+        ${h ? `<div class="meta">${esc(h)}</div>` : c.src === "sirene" ? `<div class="meta">Horaires non renseignés : appelez ou passez avant</div>` : ""}
         <div class="actions">
           ${c.tel ? `<a class="btn plein" href="${telLien(c.tel)}">Appeler · ${esc(c.tel)}</a>` : ""}
           <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=${c.lat},${c.lon}" target="_blank" rel="noopener">Itinéraire</a>

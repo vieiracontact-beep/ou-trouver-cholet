@@ -19,6 +19,7 @@ window.TYPES = {
   "shop=alcohol": ["Cave / boissons", "alim"],
   "shop=wine": ["Caviste", "alim"],
   "shop=farm": ["Vente à la ferme / producteur", "alim"],
+  "shop=greengrocer": ["Primeur / fruits et légumes", "alim"],
   "amenity=marketplace": ["Marché", "alim"],
 
   "shop=clothes": ["Vêtements", "mode"],
@@ -47,6 +48,7 @@ window.TYPES = {
   "shop=hearing_aids": ["Audioprothésiste", "sante"],
   "amenity=pharmacy": ["Pharmacie", "sante"],
   "shop=chemist": ["Droguerie / hygiène", "sante"],
+  "shop=medical_supply": ["Matériel médical", "sante"],
 
   "shop=interior_decoration": ["Décoration", "maison"],
   "shop=furniture": ["Meubles", "maison"],
@@ -107,6 +109,7 @@ window.TYPES = {
   "shop=car": ["Concession automobile", "auto"],
   "shop=car_repair": ["Garage / entretien auto", "auto"],
   "shop=motorcycle": ["Motos / scooters", "auto"],
+  "shop=car_parts": ["Pièces et accessoires auto", "auto"],
   "shop=caravan": ["Camping-cars / caravanes", "auto"],
   "amenity=fuel": ["Station-service", "auto"],
   "shop=gas": ["Bouteilles de gaz", "auto"],
@@ -144,7 +147,7 @@ window.FAMILLES = {
   bonbons: ["shop=confectionery", "shop=chocolate", "shop=variety_store", "shop=supermarket", "shop=newsagent"],
   alcool: ["shop=wine", "shop=alcohol", "shop=deli", "shop=supermarket"],
   biere: ["shop=alcohol", "shop=wine", "shop=supermarket", "shop=convenience"],
-  fruits: ["amenity=marketplace", "shop=farm", "shop=supermarket", "shop=convenience"],
+  fruits: ["shop=greengrocer", "amenity=marketplace", "shop=farm", "shop=supermarket"],
   local: ["shop=farm", "amenity=marketplace", "shop=deli", "shop=cheese"],
   epicerie_fine: ["shop=deli", "shop=wine", "shop=chocolate", "shop=cheese"],
   boissons: ["shop=supermarket", "shop=convenience", "shop=alcohol"],
@@ -208,7 +211,8 @@ window.FAMILLES = {
   maquillage: ["shop=cosmetics", "shop=perfumery", "shop=chemist", "shop=supermarket"],
   parfum: ["shop=perfumery", "shop=cosmetics"],
   tatouage: ["shop=tattoo"],
-  pharmacie: ["amenity=pharmacy", "shop=chemist"],
+  pharmacie: ["amenity=pharmacy", "shop=chemist", "shop=medical_supply"],
+  materiel_medical: ["shop=medical_supply", "amenity=pharmacy"],
   optique: ["shop=optician"],
   audition: ["shop=hearing_aids", "amenity=pharmacy"],
 
@@ -239,7 +243,8 @@ window.FAMILLES = {
   voyage: ["shop=travel_agency"],
 
   voiture: ["shop=car", "shop=car_repair"],
-  entretien_auto: ["shop=car_repair", "shop=car", "amenity=fuel"],
+  entretien_auto: ["shop=car_repair", "shop=car_parts", "shop=car", "amenity=fuel"],
+  pieces_auto: ["shop=car_parts", "shop=car_repair"],
   carburant: ["amenity=fuel", "shop=convenience;gas", "shop=supermarket"],
   gaz: ["shop=gas", "amenity=fuel", "shop=supermarket", "shop=doityourself"],
   moto: ["shop=motorcycle", "shop=car_repair"],
@@ -327,7 +332,8 @@ beaute: institut, institut de beaute, esthetique, estheticienne, epilation, soin
 maquillage: maquillage, mascara, rouge a levres, fond de teint, palette, eyeliner, poudre, blush, vernis, demaquillant, creme visage, serum, cosmetique, cosmetiques, soin peau
 parfum: parfum, parfums, eau de toilette, eau de parfum, coffret parfum, parfum homme, parfum femme, echantillon parfum, after shave
 tatouage: tatouage, tatoueur, tattoo, piercing, detatouage
-pharmacie: pharmacie, medicament, medicaments, ordonnance, doliprane, paracetamol, test de grossesse, test covid, autotest, pansement, pansements, thermometre, tensiometre, bas de contention, attelle, genouillere, lait bebe, lait infantile, biberon, tetine, creme solaire, anti moustique, trousse de secours, vaccin, homeopathie, complement alimentaire, vitamines, pilulier, fauteuil roulant, deambulateur, materiel medical, location materiel medical, bequilles
+pharmacie: pharmacie, medicament, medicaments, ordonnance, doliprane, paracetamol, test de grossesse, test covid, autotest, pansement, pansements, thermometre, tensiometre, bas de contention, attelle, genouillere, lait bebe, lait infantile, biberon, tetine, creme solaire, anti moustique, trousse de secours, vaccin, homeopathie, complement alimentaire, vitamines, pilulier
+materiel_medical: materiel medical, location materiel medical, fauteuil roulant, deambulateur, bequilles, lit medicalise, orthopedie, semelles orthopediques, bas de contention, attelle, genouillere, minerve, coussin anti escarre
 optique: lunettes, lunettes de vue, opticien, monture, verres correcteurs, lentilles, lentilles de contact, produit lentilles, lunettes de soleil, lunettes de soleil a la vue, etui a lunettes, cordon lunettes, examen de vue
 audition: appareil auditif, appareils auditifs, audioprothesiste, test auditif, bouchons d oreille, protection auditive, piles appareil auditif
 
@@ -359,6 +365,7 @@ voyage: voyage, voyages, agence de voyage, sejour, croisiere, billet d avion, va
 
 voiture: voiture, voitures, voiture neuve, voiture d occasion, vehicule, concession, concessionnaire, acheter une voiture, voiture electrique, location voiture, utilitaire, leasing
 entretien_auto: garage, vidange, pneus, pneu, pneus neige, montage pneus, batterie voiture, batterie de voiture, freins, plaquettes de frein, controle technique, carrosserie, carrossier, pare brise, essuie glace, essuie glaces, ampoule voiture, liquide de refroidissement, huile moteur, lave glace, revision voiture, climatisation voiture, diagnostic auto, depannage auto, embrayage, distribution, echappement, attelage
+pieces_auto: pieces auto, piece auto, accessoires auto, autoradio, tapis de voiture, housse de siege, pieces detachees auto, feu arriere, retroviseur, balais essuie glace
 carburant: essence, gasoil, diesel, carburant, sans plomb, e85, gpl, superethanol, adblue, station service, station essence, lavage voiture, aspirateur voiture, gonflage pneu
 gaz: bouteille de gaz, gaz, butane, propane, recharge gaz, bouteille de gaz camping, cartouche gaz
 moto: moto, motos, scooter, scooters, casque moto, blouson moto, gants moto, equipement moto, entretien scooter, pieces moto, quad, mobylette, cyclomoteur

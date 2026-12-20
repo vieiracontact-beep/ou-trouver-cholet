@@ -277,7 +277,7 @@
     const mail = window.CONFIG.emailContact;
     const lienErreur = mail
       ? `<a href="mailto:${mail}?subject=${encodeURIComponent("Correction : " + c.n)}&body=${encodeURIComponent("Fiche : " + c.n + " (" + c.id + ")\nCe qui est faux :\n")}">Signaler une erreur</a>`
-      : `<a href="https://www.openstreetmap.org/${{ n: "node", w: "way", r: "relation" }[c.id[0]]}/${c.id.slice(1)}" target="_blank" rel="noopener">Corriger sur OpenStreetMap</a>`;
+      : c.src === "sirene" ? `<a href="commercants.html#corriger">Nous le signaler</a>` : `<a href="https://www.openstreetmap.org/${{ n: "node", w: "way", r: "relation" }[c.id[0]]}/${c.id.slice(1)}" target="_blank" rel="noopener">Corriger sur OpenStreetMap</a>`;
     f.innerHTML = `
       <div class="fiche-tete">
         <p>${echapper(libelleType(c.k))}</p>
@@ -293,6 +293,7 @@
         </div>
         ${plans.has(c.id) ? `<div class="plan"><p class="qui">Bon plan jusqu'au ${new Date(plans.get(c.id).fin + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}</p><h3>${echapper(plans.get(c.id).titre)}</h3>${plans.get(c.id).texte ? `<p>${echapper(plans.get(c.id).texte)}</p>` : ""}</div>` : ""}
         <div class="bloc"><h3>Adresse</h3><p>${echapper(adresse(c) || "Cholet")}</p></div>
+        ${c.src === "sirene" ? `<p class="signaler">Fiche issue du registre officiel des entreprises (INSEE) : horaires et téléphone pas encore renseignés. Vous êtes ce commerçant ? <a href="commercants.html">Complétez votre fiche</a>.</p>` : ""}
         <div class="bloc"><h3>Horaires</h3>
           ${semaine ? `<table class="horaires">${semaine.map((j, i) => `<tr class="${i === auj ? "aujourdhui" : ""}"><td>${j.jour}</td><td>${echapper(j.heures)}</td></tr>`).join("")}</table>`
             : c.oh ? `<p>${echapper(window.Horaires.traduireBrut(c.oh))}</p>` : `<p>Horaires non renseignés : appelez avant de vous déplacer.</p>`}
