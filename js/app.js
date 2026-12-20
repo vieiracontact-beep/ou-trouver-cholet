@@ -8,6 +8,7 @@
   const etat = { res: null, typeActif: null, ouvert: false, position: null, visibles: PAR_PAGE, actif: null };
   let carte = null, calque = null, marqueurs = new Map();
 
+  function nav(url) { try { history.pushState({}, "", url); } catch (e) { /* aperçu sans URL */ } }
   function echapper(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
   function libelleType(k) { return (window.TYPES[k] || [k.split("=")[1] || k])[0]; }
   function adresse(c) { return [c.adr, [c.cp, c.ville].filter(Boolean).join(" ")].filter(Boolean).join(", "); }
@@ -87,7 +88,7 @@
     etat.res = window.Recherche.rechercher(q, C);
     etat.res.mode = "recherche";
     etat.typeActif = null; etat.visibles = PAR_PAGE;
-    if (pousser) history.pushState({}, "", "?q=" + encodeURIComponent(q));
+    if (pousser) nav("?q=" + encodeURIComponent(q));
     document.title = q + " à Cholet — Où trouver à Cholet";
     afficher(true);
   }
@@ -103,7 +104,7 @@
       commerces: C.filter(c => types.includes(c.k)),
     };
     etat.typeActif = null; etat.visibles = PAR_PAGE;
-    if (pousser) history.pushState({}, "", "?rayon=" + cle);
+    if (pousser) nav("?rayon=" + cle);
     document.title = r.nom + " à Cholet — Où trouver à Cholet";
     afficher(true);
   }
@@ -297,14 +298,14 @@
     f.querySelector(".fermer").focus();
     etat.actif = c.id;
     surligner(c.id);
-    if (pousser) { const p = new URLSearchParams(location.search); p.set("fiche", c.id); history.pushState({}, "", "?" + p); }
+    if (pousser) { const p = new URLSearchParams(location.search); p.set("fiche", c.id); nav("?" + p); }
   }
 
   function fermerFiche(majURL = true) {
     document.querySelectorAll(".fiche, .fiche-fond").forEach(e => e.remove());
     if (majURL && new URLSearchParams(location.search).has("fiche")) {
       const p = new URLSearchParams(location.search); p.delete("fiche");
-      history.pushState({}, "", p.toString() ? "?" + p : location.pathname);
+      nav(p.toString() ? "?" + p : location.pathname);
     }
   }
 
