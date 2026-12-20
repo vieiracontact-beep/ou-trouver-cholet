@@ -27,8 +27,9 @@
         <span class="logo-texte"><small>Où trouver</small><strong>à <em>Cholet</em></strong></span>
       </a>
       <nav class="nav" aria-label="Menu principal">
-        <a href="#rayons">Rayons</a>
-        <a href="#comment">Comment ça marche</a>
+        <a href="produits/">Produits</a>
+        <a href="bons-plans.html">Bons plans</a>
+        <a href="fabrique-a-cholet.html">Fabriqué à Cholet</a>
         <a class="cta" href="commercants.html"><span class="long">Vous êtes commerçant ?</span><span class="court">Commerçants</span></a>
       </nav>
     </div>
@@ -72,6 +73,33 @@
         <div class="res-corps">
           <div class="liste" id="liste"></div>
           <div class="carte-map" id="carte-map"><div id="carte" role="region" aria-label="Carte des commerces"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="plans-accueil" hidden>
+      <div class="conteneur">
+        <div class="section-tete">
+          <h2>Les bons plans du moment</h2>
+          <p>Promotions et nouveautés des commerçants de Cholet. <a href="bons-plans.html">Tous les bons plans</a></p>
+        </div>
+        <div class="plans"></div>
+      </div>
+    </section>
+
+    <section class="section" id="pratique">
+      <div class="conteneur">
+        <div class="section-tete">
+          <h2>Pratique</h2>
+          <p>Les questions qu'on se pose tous les jours à Cholet.</p>
+        </div>
+        <div class="rayons">
+          <a class="rayon" href="ouvert-maintenant.html" style="text-decoration:none"><span class="rayon-icone"><span data-icone="clock"></span></span><strong>Ouvert maintenant</strong><small>Les commerces ouverts à cette minute</small></a>
+          <a class="rayon" href="ouvert-le-dimanche.html" style="text-decoration:none"><span class="rayon-icone"><span data-icone="clock"></span></span><strong>Ouvert le dimanche</strong><small>Boulangeries, supermarchés, fleuristes…</small></a>
+          <a class="rayon" href="marches.html" style="text-decoration:none"><span class="rayon-icone"><span data-icone="basket"></span></span><strong>Les marchés de Cholet</strong><small>Jours, lieux et halles</small></a>
+          <a class="rayon" href="fabrique-a-cholet.html" style="text-decoration:none"><span class="rayon-icone"><span data-icone="flag"></span></span><strong>Fabriqué à Cholet</strong><small>Mouchoir rouge et produits locaux</small></a>
+          <a class="rayon" href="carte-cadeau.html" style="text-decoration:none"><span class="rayon-icone"><span data-icone="store"></span></span><strong>Carte cadeau Cholet</strong><small>Bientôt : un cadeau à dépenser en ville</small></a>
+          <a class="rayon" href="produits/" style="text-decoration:none"><span class="rayon-icone"><span data-icone="search"></span></span><strong>Tous les produits</strong><small>Plus de 160 guides « où acheter »</small></a>
         </div>
       </div>
     </section>
@@ -139,8 +167,13 @@
       <div>
         <h3>Le guide</h3>
         <ul>
-          <li><a href="#rayons">Les rayons</a></li>
-          <li><a href="#comment">Comment ça marche</a></li>
+          <li><a href="produits/">Tous les produits</a></li>
+          <li><a href="ouvert-maintenant.html">Ouvert maintenant</a></li>
+          <li><a href="ouvert-le-dimanche.html">Ouvert le dimanche</a></li>
+          <li><a href="marches.html">Les marchés</a></li>
+          <li><a href="fabrique-a-cholet.html">Fabriqué à Cholet</a></li>
+          <li><a href="bons-plans.html">Bons plans</a></li>
+          <li><a href="carte-cadeau.html">Carte cadeau Cholet</a></li>
           <li><a href="commercants.html">Espace commerçants</a></li>
         </ul>
       </div>
@@ -163,6 +196,7 @@
   <script src="js/icones.js" defer></script>
   <script src="js/rayons.js" defer></script>
   <script src="data/commerces.js" defer></script>
+  <script src="js/suivi.js" defer></script>
   <script src="js/horaires.js" defer></script>
   <script src="js/recherche.js" defer></script>
   <script src="js/app.js" defer></script>

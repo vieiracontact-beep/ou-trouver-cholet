@@ -24,3 +24,29 @@ Dans `js/rayons.js`, ajoutez le mot sur la ligne de la bonne famille, par exempl
 ## Données
 
 Commerces : © les contributeurs d'OpenStreetMap, licence ODbL. L'attribution doit rester visible sur le site.
+
+## Pages générées
+
+Après toute modification des données (`data/commerces.js`) ou du lexique, relancez :
+
+```
+node outils/generer-pages.js
+```
+
+Cela régénère les 160+ pages `produits/`, `ouvert-le-dimanche.html`, `marches.html`, `fabrique-a-cholet.html`, `ouvert-maintenant.html`, `bons-plans.html`, `carte-cadeau.html`, `sitemap.xml` et `robots.txt`.
+La liste des produits qui ont leur page est dans `outils/produits-seo.js`.
+Le domaine utilisé dans le sitemap se règle avec la variable `DOMAINE` (par défaut https://www.ou-trouver-cholet.fr, à remplacer par le vrai).
+
+## Base de données (Supabase, projet « ou-trouver-cholet », région Paris)
+
+- `recherches` : recherches tapées (anonymes) → onglet « Recherches » de l'admin
+- `evenements` : affichages, ouvertures de fiche, clics Appeler / Itinéraire / Site → rapport mensuel commerçant
+- `bons_plans` : offres des commerçants, gérées depuis l'admin, affichées sur le site
+- `interets_carte` : liste d'attente de la carte cadeau
+- `admins` : e-mails autorisés à se connecter à `admin.html`
+
+Le public peut seulement **ajouter** des lignes (recherches, clics, inscriptions) et **lire** les bons plans en cours. Tout le reste n'est lisible que par un administrateur connecté.
+
+## Administration
+
+`admin.html` (non référencée par Google). Première fois : tapez votre e-mail administrateur et un mot de passe, cliquez « Créer mon compte », confirmez l'e-mail reçu, puis connectez-vous.

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carte cadeau Cholet : offrez la ville</title>
+  <meta name="description" content="Bientôt une carte cadeau à dépenser chez les commerçants indépendants de Cholet. Inscrivez-vous pour être prévenu ou pour faire partie des commerces partenaires.">
+  <link rel="canonical" href="https://www.ou-trouver-cholet.fr/carte-cadeau">
+  <meta name="theme-color" content="#c8102e">
+  <meta property="og:title" content="Carte cadeau Cholet : offrez la ville">
+  <meta property="og:description" content="Bientôt une carte cadeau à dépenser chez les commerçants indépendants de Cholet. Inscrivez-vous pour être prévenu ou pour faire partie des commerces partenaires.">
+  <meta property="og:locale" content="fr_FR">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/polices.css">
+  <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur">
+      <a class="logo" href="" aria-label="Où trouver à Cholet, accueil">
+        <img src="img/logo.svg" alt="" width="38" height="38">
+        <span class="logo-texte"><small>Où trouver</small><strong>à <em>Cholet</em></strong></span>
+      </a>
+      <nav class="nav" aria-label="Menu principal">
+        <a href="produits/">Produits</a>
+        <a href="bons-plans.html">Bons plans</a>
+        <a class="cta" href=""><span class="long">Rechercher un produit</span><span class="court">Rechercher</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="page trame">
+    <div class="conteneur large">
+      <nav class="fil" aria-label="Fil d'Ariane"><a href="./">Accueil</a> › Carte cadeau Cholet</nav>
+      <h1>La carte cadeau Cholet arrive bientôt</h1>
+      <p class="chapo">Une seule carte à offrir, à dépenser chez les commerçants indépendants de Cholet : la fleuriste, le caviste, la librairie, le coiffeur… L'argent reste en ville.</p>
+      <div class="rayons" style="margin:22px 0">
+        <div class="rayon"><strong>Pour offrir</strong><small>Un cadeau qui fait plaisir à coup sûr, et qui fait vivre le commerce local.</small></div>
+        <div class="rayon"><strong>Pour les entreprises</strong><small>Une idée pour les cadeaux d'équipe, de fin d'année ou de départ.</small></div>
+        <div class="rayon"><strong>Pour les commerçants</strong><small>De nouveaux clients envoyés vers votre boutique par la carte.</small></div>
+      </div>
+      <h2>Être prévenu du lancement</h2>
+      <form class="formulaire" id="cc-form" novalidate>
+        <div class="choix" role="radiogroup" aria-label="Vous êtes">
+          <label><input type="radio" name="profil" value="habitant" checked> Je veux offrir ou recevoir la carte</label>
+          <label><input type="radio" name="profil" value="commercant"> Je suis commerçant et je veux l'accepter</label>
+        </div>
+        <label>Votre nom<input id="cc-nom" name="nom" required maxlength="80" autocomplete="name"></label>
+        <label>E-mail ou téléphone<input id="cc-contact" name="contact" required maxlength="120" autocomplete="email"></label>
+        <label id="cc-commerce-l" hidden>Nom du commerce<input id="cc-commerce" name="commerce" maxlength="120"></label>
+        <label>Un message (facultatif)<textarea id="cc-message" name="message" maxlength="600"></textarea></label>
+        <p class="sources">Vos coordonnées servent uniquement à vous prévenir du lancement de la carte. Elles ne sont ni revendues ni partagées.</p>
+        <button class="btn plein" type="submit">Je m'inscris</button>
+        <div id="cc-retour" aria-live="polite"></div>
+      </form>
+    </div>
+  </main>
+  <footer class="pied">
+    <div class="conteneur">
+      <div class="bas" style="border:0;padding:0">
+        <span><a href="">Accueil</a> · <a href="produits/">Tous les produits</a> · <a href="ouvert-le-dimanche.html">Ouvert le dimanche</a> · <a href="marches.html">Marchés</a> · <a href="fabrique-a-cholet.html">Fabriqué à Cholet</a> · <a href="mentions-legales.html">Mentions légales</a></span>
+        <span>Données : © contributeurs <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL) · Site créé par ASAS Service</span>
+      </div>
+    </div>
+  </footer>
+  <script src="js/horaires.js"></script>
+  <script src="js/etat-live.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/rayons.js"></script>
+  <script src="data/commerces.js"></script>
+  <script src="js/suivi.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

@@ -7,6 +7,8 @@
 
   const etat = { res: null, typeActif: null, ouvert: false, position: null, visibles: PAR_PAGE, actif: null };
   let carte = null, calque = null, marqueurs = new Map();
+  let plans = new Map(); // commerce_id -> bon plan en cours
+  const suivi = window.Suivi || { recherche() {}, vues() {}, evenement() {}, bonsPlans: () => Promise.resolve([]) };
 
   function nav(url) { try { history.pushState({}, "", url); } catch (e) { /* aperçu sans URL */ } }
   function echapper(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
@@ -91,6 +93,7 @@
     if (pousser) nav("?q=" + encodeURIComponent(q));
     document.title = q + " à Cholet — Où trouver à Cholet";
     afficher(true);
+    suivi.recherche(q, etat.res, etat.res.parNom.length + etat.res.commerces.length);
   }
 
   function lancerRayon(cle, pousser = true) {
@@ -201,6 +204,7 @@
     }
 
     majCarte(affiches);
+    suivi.vues(affiches.map(x => x.c.id));
     if (defiler) $("#resultats").scrollIntoView({ behavior: "smooth" });
   }
 
@@ -212,10 +216,11 @@
       <h3><button type="button" data-fiche="${c.id}">${echapper(c.n)}</button></h3>
       <div class="meta"><span class="type">${echapper(libelleType(c.k))}</span>${etatHtml}${dist}</div>
       <div class="meta">${c.adr ? echapper(adresse(c)) : "Cholet"}</div>
-      <div class="actions" style="grid-column:2">
-        ${c.tel ? `<a class="btn plein" href="${telLien(c.tel)}">${ic("phone")}Appeler</a>` : ""}
-        <a class="btn" href="${itineraire(c)}" target="_blank" rel="noopener">${ic("route")}Itinéraire</a>
-        ${c.web ? `<a class="btn" href="${echapper(c.web)}" target="_blank" rel="noopener nofollow">${ic("globe")}Site</a>` : ""}
+      ${plans.has(c.id) ? `<div class="meta"><span class="badge-plan">Bon plan : ${echapper(plans.get(c.id).titre)}</span></div>` : ""}
+      <div class="actions">
+        ${c.tel ? `<a class="btn plein" href="${telLien(c.tel)}" data-suivi="appel" data-id="${c.id}">${ic("phone")}Appeler</a>` : ""}
+        <a class="btn" href="${itineraire(c)}" target="_blank" rel="noopener" data-suivi="itineraire" data-id="${c.id}">${ic("route")}Itinéraire</a>
+        ${c.web ? `<a class="btn" href="${echapper(c.web)}" target="_blank" rel="noopener nofollow" data-suivi="site" data-id="${c.id}">${ic("globe")}Site</a>` : ""}
         <button class="btn" type="button" data-fiche="${c.id}">${ic("clock")}Horaires et infos</button>
       </div>
     </article>`;
@@ -282,10 +287,11 @@
       <div class="fiche-corps">
         ${s.etat ? `<p class="etat ${s.classe || s.etat}">${echapper(s.texte)}</p>` : ""}
         <div class="actions">
-          ${c.tel ? `<a class="btn plein" href="${telLien(c.tel)}">${ic("phone")}${echapper(c.tel)}</a>` : ""}
-          <a class="btn" href="${itineraire(c)}" target="_blank" rel="noopener">${ic("route")}Itinéraire</a>
-          ${c.web ? `<a class="btn" href="${echapper(c.web)}" target="_blank" rel="noopener nofollow">${ic("globe")}Site web</a>` : ""}
+          ${c.tel ? `<a class="btn plein" href="${telLien(c.tel)}" data-suivi="appel" data-id="${c.id}">${ic("phone")}${echapper(c.tel)}</a>` : ""}
+          <a class="btn" href="${itineraire(c)}" target="_blank" rel="noopener" data-suivi="itineraire" data-id="${c.id}">${ic("route")}Itinéraire</a>
+          ${c.web ? `<a class="btn" href="${echapper(c.web)}" target="_blank" rel="noopener nofollow" data-suivi="site" data-id="${c.id}">${ic("globe")}Site web</a>` : ""}
         </div>
+        ${plans.has(c.id) ? `<div class="plan"><p class="qui">Bon plan jusqu'au ${new Date(plans.get(c.id).fin + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}</p><h3>${echapper(plans.get(c.id).titre)}</h3>${plans.get(c.id).texte ? `<p>${echapper(plans.get(c.id).texte)}</p>` : ""}</div>` : ""}
         <div class="bloc"><h3>Adresse</h3><p>${echapper(adresse(c) || "Cholet")}</p></div>
         <div class="bloc"><h3>Horaires</h3>
           ${semaine ? `<table class="horaires">${semaine.map((j, i) => `<tr class="${i === auj ? "aujourdhui" : ""}"><td>${j.jour}</td><td>${echapper(j.heures)}</td></tr>`).join("")}</table>`
@@ -298,6 +304,7 @@
     f.querySelector(".fermer").focus();
     etat.actif = c.id;
     surligner(c.id);
+    suivi.evenement(c.id, "fiche");
     if (pousser) { const p = new URLSearchParams(location.search); p.set("fiche", c.id); nav("?" + p); }
   }
 
@@ -309,9 +316,35 @@
     }
   }
 
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[data-suivi]");
+    if (a) suivi.evenement(a.dataset.id, a.dataset.suivi);
+  });
+
+  function afficherPlansAccueil(liste) {
+    const zone = $("#plans-accueil");
+    if (!zone || !liste.length) return;
+    const html = liste.slice(0, 6).map(p => {
+      const c = C.find(x => x.id === p.commerce_id);
+      if (!c) return "";
+      return `<button type="button" class="plan" data-fiche="${c.id}" style="text-align:left;cursor:pointer;font:inherit;color:inherit">
+        <p class="qui">${echapper(c.n)} · ${echapper(libelleType(c.k))}</p><h3>${echapper(p.titre)}</h3>
+        <p class="quand">Jusqu'au ${new Date(p.fin + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}</p></button>`;
+    }).join("");
+    if (!html) return;
+    zone.querySelector(".plans").innerHTML = html;
+    zone.hidden = false;
+    zone.querySelectorAll("[data-fiche]").forEach(b => b.addEventListener("click", () => ouvrirFiche(C.find(x => x.id === b.dataset.fiche))));
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     poserIcones();
     initAccueil();
     lireURL();
+    suivi.bonsPlans().then(liste => {
+      plans = new Map(liste.map(p => [p.commerce_id, p]));
+      afficherPlansAccueil(liste);
+      if (liste.length && etat.res) afficher();
+    });
   });
 })();

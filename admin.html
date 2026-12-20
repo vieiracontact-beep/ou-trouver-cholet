@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administration — Où trouver à Cholet</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/polices.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .onglets { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 22px; }
+    .onglets button { border: 1px solid var(--lin-3); background: var(--blanc); border-radius: 999px; padding: 8px 16px; font-weight: 600; }
+    .onglets button[aria-selected="true"] { background: var(--encre); color: var(--lin); border-color: var(--encre); }
+    .chiffres-admin { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 12px 0 22px; }
+    .chiffre { background: var(--blanc); border: 1px solid var(--lin-3); border-radius: var(--rayon); padding: 16px; }
+    .chiffre b { display: block; font-family: var(--titre); font-size: 32px; line-height: 1.1; color: var(--rouge-fonce); }
+    .chiffre span { font-size: 14px; color: var(--encre-2); }
+    .rapport { background: var(--blanc); border: 2px solid var(--rouge); border-radius: 16px; padding: 28px; max-width: 720px; }
+    .rapport h2 { margin-top: 0; }
+    .rapport .grand { font-family: var(--titre); font-size: 44px; color: var(--rouge); line-height: 1; }
+    .ligne-plan { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; }
+    [hidden] { display: none !important; }
+    .tableau td small { color: var(--encre-2); }
+  </style>
+</head>
+<body>
+  <header class="entete no-print">
+    <div class="conteneur">
+      <a class="logo" href="./"><img src="img/logo.svg" alt="" width="38" height="38"><span class="logo-texte"><small>Administration</small><strong>à <em>Cholet</em></strong></span></a>
+      <nav class="nav"><a href="./">Voir le site</a><a class="cta" href="#" id="deconnexion" hidden>Se déconnecter</a></nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="conteneur large">
+
+      <section id="ecran-connexion" hidden>
+        <h1>Connexion</h1>
+        <p>Espace réservé à l'administrateur du guide.</p>
+        <form class="formulaire" id="f-connexion">
+          <label>E-mail<input id="c-email" type="email" autocomplete="username" required></label>
+          <label>Mot de passe<input id="c-mdp" type="password" autocomplete="current-password" required minlength="8"></label>
+          <div class="choix">
+            <button class="btn plein" type="submit">Se connecter</button>
+            <button class="btn" type="button" id="b-creer">Créer mon compte</button>
+            <button class="btn" type="button" id="b-oubli">Mot de passe oublié</button>
+          </div>
+          <div id="c-retour" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section id="ecran-admin" hidden>
+        <h1>Tableau de bord</h1>
+        <div class="onglets no-print" role="tablist">
+          <button role="tab" data-onglet="recherches" aria-selected="true">Recherches</button>
+          <button role="tab" data-onglet="plans">Bons plans</button>
+          <button role="tab" data-onglet="rapport">Rapport commerçant</button>
+          <button role="tab" data-onglet="carte">Carte cadeau</button>
+        </div>
+
+        <div data-panneau="recherches">
+          <div class="chiffres-admin" id="r-chiffres"></div>
+          <h2>Recherches sans bon résultat (30 derniers jours)</h2>
+          <p>Ce que les gens cherchent sans que le guide le reconnaisse. Ajoutez ces mots au lexique (<code>js/rayons.js</code>) ou servez-vous-en pour démarcher des commerces.</p>
+          <table class="tableau"><thead><tr><th>Recherche</th><th>Nombre</th><th>Dernière fois</th></tr></thead><tbody id="r-sans"></tbody></table>
+          <h2>Recherches les plus fréquentes</h2>
+          <table class="tableau"><thead><tr><th>Recherche</th><th>Nombre</th><th>Résultats</th></tr></thead><tbody id="r-top"></tbody></table>
+        </div>
+
+        <div data-panneau="plans" hidden>
+          <h2>Ajouter un bon plan</h2>
+          <form class="formulaire" id="f-plan">
+            <label>Commerce<input id="p-commerce" list="liste-commerces" required placeholder="Tapez le nom du commerce"></label>
+            <label>Titre (90 caractères max.)<input id="p-titre" required maxlength="90" placeholder="-20 % sur toute la vaisselle"></label>
+            <label>Détails (facultatif)<textarea id="p-texte" maxlength="600"></textarea></label>
+            <div class="choix">
+              <label>Du<input id="p-debut" type="date" required></label>
+              <label>Au<input id="p-fin" type="date" required></label>
+            </div>
+            <button class="btn plein" type="submit">Publier le bon plan</button>
+            <div id="p-retour" aria-live="polite"></div>
+          </form>
+          <h2>Tous les bons plans</h2>
+          <div id="p-liste" class="liste"></div>
+        </div>
+
+        <div data-panneau="rapport" hidden>
+          <div class="no-print">
+            <h2>Rapport mensuel pour un commerçant</h2>
+            <p>À envoyer ou imprimer pour montrer au commerçant ce que le guide lui apporte.</p>
+            <form class="formulaire" id="f-rapport">
+              <label>Commerce<input id="ra-commerce" list="liste-commerces" required placeholder="Tapez le nom du commerce"></label>
+              <label>Mois<input id="ra-mois" type="month" required></label>
+              <button class="btn plein" type="submit">Calculer le rapport</button>
+            </form>
+          </div>
+          <div id="ra-resultat" style="margin-top:22px"></div>
+        </div>
+
+        <div data-panneau="carte" hidden>
+          <h2>Inscriptions à la carte cadeau</h2>
+          <div class="chiffres-admin" id="cc-chiffres"></div>
+          <table class="tableau"><thead><tr><th>Profil</th><th>Nom</th><th>Contact</th><th>Commerce / message</th><th>Date</th></tr></thead><tbody id="cc-liste"></tbody></table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <datalist id="liste-commerces"></datalist>
+
+  <script src="js/config.js"></script>
+  <script src="js/rayons.js"></script>
+  <script src="data/commerces.js"></script>
+  <script src="vendor/supabase.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
