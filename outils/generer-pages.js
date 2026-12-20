@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 
 const RACINE = path.resolve(__dirname, "..");
-const DOMAINE = process.env.DOMAINE || "https://www.ou-trouver-cholet.fr"; // à remplacer par le vrai domaine
+const DOMAINE = process.env.DOMAINE || "https://ou-trouver-cholet.vercel.app"; // à remplacer par le nom de domaine définitif
 
 global.window = {};
 for (const f of ["js/rayons.js", "data/commerces.js", "js/horaires.js", "js/recherche.js"]) require(path.join(RACINE, f));

@@ -35,7 +35,7 @@ node outils/generer-pages.js
 
 Cela régénère les 160+ pages `produits/`, `ouvert-le-dimanche.html`, `marches.html`, `fabrique-a-cholet.html`, `ouvert-maintenant.html`, `bons-plans.html`, `carte-cadeau.html`, `sitemap.xml` et `robots.txt`.
 La liste des produits qui ont leur page est dans `outils/produits-seo.js`.
-Le domaine utilisé dans le sitemap se règle avec la variable `DOMAINE` (par défaut https://www.ou-trouver-cholet.fr, à remplacer par le vrai).
+Le domaine utilisé dans le sitemap se règle avec la variable `DOMAINE` (par défaut https://ou-trouver-cholet.vercel.app, à remplacer quand le nom de domaine sera acheté).
 
 ## Base de données (Supabase, projet « ou-trouver-cholet », région Paris)
 
