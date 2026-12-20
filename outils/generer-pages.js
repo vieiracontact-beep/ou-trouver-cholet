@@ -59,7 +59,7 @@ ${jsonld.map(j => `  <script type="application/ld+json">${JSON.stringify(j)}</sc
 <body>
   <header class="entete">
     <div class="conteneur">
-      <a class="logo" href="${r}" aria-label="Où trouver à Cholet, accueil">
+      <a class="logo" href="/" aria-label="Où trouver à Cholet, accueil">
         <img src="${r}img/logo.svg" alt="" width="38" height="38">
         <span class="logo-texte"><small>Où trouver</small><strong>à <em>Cholet</em></strong></span>
       </a>
