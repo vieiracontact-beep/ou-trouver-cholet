@@ -52,6 +52,7 @@ function gabarit({ titre, description, canonique, corps, profondeur = 1, jsonld 
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:locale" content="fr_FR">
   <link rel="icon" href="${r}img/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="${r}fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${r}css/polices.css">
   <link rel="stylesheet" href="${r}css/style.css">
 ${jsonld.map(j => `  <script type="application/ld+json">${JSON.stringify(j)}</script>`).join("\n")}
@@ -59,7 +60,7 @@ ${jsonld.map(j => `  <script type="application/ld+json">${JSON.stringify(j)}</sc
 <body>
   <header class="entete">
     <div class="conteneur">
-      <a class="logo" href="/" aria-label="Où trouver à Cholet, accueil">
+      <a class="logo" href="/">
         <img src="${r}img/logo.svg" alt="" width="38" height="38">
         <span class="logo-texte"><small>Où trouver</small><strong>à <em>Cholet</em></strong></span>
       </a>
@@ -147,6 +148,7 @@ for (const p of pages) {
       <h1>Où acheter ${esc(p.affiche)} à Cholet ?</h1>
       <p class="chapo">À Cholet, on trouve ${esc(p.affiche)} surtout chez : <strong>${esc(types.join(", "))}</strong>. Voici ${p.liste.length > affiches.length ? `les ${affiches.length} premiers des ${p.liste.length}` : `les ${p.liste.length}`} commerce${p.liste.length > 1 ? "s" : ""} à contacter.</p>
       <p><a class="btn plein" href="../?q=${encodeURIComponent(p.requete)}">Voir sur la carte et filtrer (ouvert maintenant, près de moi)</a></p>
+      <h2 class="sr-only">Les commerces</h2>
       <div class="liste">
       ${affiches.map((c, i) => carteStatique(c, "../", i + 1)).join("\n      ")}
       </div>
@@ -295,6 +297,7 @@ fs.writeFileSync(path.join(RACINE, "ouvert-maintenant.html"), gabarit({
       <h1>Ouvert maintenant à Cholet</h1>
       <p class="chapo" id="om-resume">Calcul des commerces ouverts…</p>
       <div class="liens-produits" id="om-filtres"></div>
+      <h2 class="sr-only">Les commerces</h2>
       <div class="liste" id="om-liste"></div>
       <p class="sources">D'après les horaires habituels des commerces. Les jours fériés et les fermetures exceptionnelles ne sont pas pris en compte : appelez en cas de doute. Voir aussi <a href="ouvert-le-dimanche.html">les commerces ouverts le dimanche</a>.</p>`,
   scripts: DYN,

@@ -11,6 +11,7 @@
   <meta property="og:description" content="Quels commerces sont ouverts en ce moment à Cholet ? La liste mise à jour à la minute, d&#39;après les horaires des boutiques.">
   <meta property="og:locale" content="fr_FR">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/polices.css">
   <link rel="stylesheet" href="css/style.css">
 
@@ -18,7 +19,7 @@
 <body>
   <header class="entete">
     <div class="conteneur">
-      <a class="logo" href="/" aria-label="Où trouver à Cholet, accueil">
+      <a class="logo" href="/">
         <img src="img/logo.svg" alt="" width="38" height="38">
         <span class="logo-texte"><small>Où trouver</small><strong>à <em>Cholet</em></strong></span>
       </a>
@@ -36,6 +37,7 @@
       <h1>Ouvert maintenant à Cholet</h1>
       <p class="chapo" id="om-resume">Calcul des commerces ouverts…</p>
       <div class="liens-produits" id="om-filtres"></div>
+      <h2 class="sr-only">Les commerces</h2>
       <div class="liste" id="om-liste"></div>
       <p class="sources">D'après les horaires habituels des commerces. Les jours fériés et les fermetures exceptionnelles ne sont pas pris en compte : appelez en cas de doute. Voir aussi <a href="ouvert-le-dimanche.html">les commerces ouverts le dimanche</a>.</p>
     </div>

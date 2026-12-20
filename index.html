@@ -11,6 +11,8 @@
   <meta property="og:description" content="Le guide des commerces choletais : tapez un produit, trouvez la boutique.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/fraunces-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/polices.css">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/style.css">
@@ -22,7 +24,7 @@
 <body>
   <header class="entete">
     <div class="conteneur">
-      <a class="logo" href="/" aria-label="Où trouver à Cholet, accueil">
+      <a class="logo" href="/">
         <img src="img/logo.svg" alt="" width="38" height="38">
         <span class="logo-texte"><small>Où trouver</small><strong>à <em>Cholet</em></strong></span>
       </a>
@@ -43,7 +45,7 @@
           <p class="surtitre">Le guide des commerces choletais</p>
           <h1 id="titre-accueil">Ce que vous cherchez existe <em>à Cholet.</em></h1>
           <aside class="maintenant" id="maintenant" aria-label="En ce moment à Cholet"></aside>
-          <form class="recherche" id="form-recherche" role="search">
+          <form class="recherche" id="form-recherche" role="search" aria-label="Rechercher un produit">
             <label for="q">
               <span>Je recherche</span>
               <input id="q" name="q" type="search" autocomplete="off" placeholder="un verre à bière, une clé…" enterkeyhint="search">
@@ -60,7 +62,7 @@
 
     <section class="resultats" id="resultats" hidden aria-live="polite">
       <div class="conteneur">
-        <form class="recherche-mini" id="form-mini" role="search">
+        <form class="recherche-mini" id="form-mini" role="search" aria-label="Modifier la recherche">
           <label class="sr-only" for="q2">Modifier la recherche</label>
           <input id="q2" type="search" autocomplete="off" placeholder="un verre à bière, une clé…" enterkeyhint="search">
           <button type="submit"><span data-icone="search"></span><span class="txt">Rechercher</span></button>

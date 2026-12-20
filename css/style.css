@@ -10,21 +10,24 @@
   --encre-2: #5a4f47;
   --blanc: #ffffff;
   --vert: #1f7a4d;
-  --ambre: #b7791f;
+  --ambre: #8a5a12;
   --or: #f2b630;
   --rayon: 14px;
   --ombre: 0 1px 2px rgba(31, 26, 23, .06), 0 8px 24px rgba(31, 26, 23, .08);
   --titre: "Fraunces", Georgia, "Times New Roman", serif;
-  --texte: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --texte: "Inter", "Inter Secours", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0; font-family: var(--texte); color: var(--encre); background: var(--lin);
-  font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+  font-size: 1rem; line-height: 1.55; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
 }
 img, svg { display: block; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+p { text-wrap: pretty; }
+.horaires, .tableau, .chiffres, .offre .prix { font-variant-numeric: tabular-nums; }
 a { color: var(--rouge-fonce); }
 button { font: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
@@ -82,7 +85,7 @@ button { font: inherit; cursor: pointer; }
 .recherche label span { font-family: var(--titre); font-size: clamp(18px, 2.4vw, 22px); font-weight: 600; color: var(--rouge); white-space: nowrap; }
 .recherche input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: clamp(17px, 2.2vw, 20px); padding: 14px 0; color: var(--encre); background: transparent; }
 .recherche:focus-within { box-shadow: 0 0 0 3px var(--or), 0 6px 24px rgba(74, 8, 18, .3); }
-.recherche input::placeholder { color: #a3958a; }
+.recherche input::placeholder, .recherche-mini input::placeholder { color: #7a6b5f; }
 .recherche button { border: 0; background: var(--encre); color: var(--blanc); font-weight: 600; border-radius: 9px; padding: 0 22px; display: flex; align-items: center; gap: 8px; font-size: 16px; white-space: nowrap; }
 .recherche button svg { width: 18px; height: 18px; }
 
@@ -100,7 +103,7 @@ button { font: inherit; cursor: pointer; }
 .res-tete { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .res-tete h2 { font-family: var(--titre); font-size: clamp(24px, 3.4vw, 34px); font-weight: 600; margin: 0; letter-spacing: -.01em; }
 .res-tete h2 q { color: var(--rouge); quotes: "« " " »"; }
-.compris { margin: 6px 0 0; color: var(--encre-2); font-size: 15px; }
+.compris { margin: 6px 0 0; color: var(--encre-2); font-size: 15px; max-width: 75ch; }
 .outils { display: flex; gap: 8px; flex-wrap: wrap; }
 .bascule { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--lin-3); background: var(--blanc); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 500; color: var(--encre); }
 .bascule[aria-pressed="true"] { background: var(--encre); color: var(--lin); border-color: var(--encre); }
@@ -110,7 +113,7 @@ button { font: inherit; cursor: pointer; }
 .type-btn { flex: none; border: 1px solid var(--lin-3); background: var(--blanc); border-radius: 999px; padding: 7px 14px; font-size: 14px; color: var(--encre); }
 .type-btn b { color: var(--encre-2); font-weight: 500; margin-left: 4px; }
 .type-btn[aria-pressed="true"] { background: var(--rouge); border-color: var(--rouge); color: var(--blanc); }
-.type-btn[aria-pressed="true"] b { color: rgba(255, 255, 255, .8); }
+.type-btn[aria-pressed="true"] b { color: var(--blanc); }
 
 .res-corps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 20px; align-items: start; }
 .liste { display: grid; gap: 12px; }
@@ -217,6 +220,7 @@ button { font: inherit; cursor: pointer; }
 .pied .bas { grid-column: 1 / -1; border-top: 1px solid #3a322d; padding-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
 .pied .logo { color: var(--lin); margin-bottom: 10px; }
 .pied .logo-texte small { color: #a79c92; }
+.pied .logo-texte strong em { color: #ff9aa9; }
 
 /* Pages de texte */
 .page { padding: 48px 0 64px; }
@@ -302,7 +306,7 @@ button { font: inherit; cursor: pointer; }
 /* Formulaires */
 .formulaire { display: grid; gap: 12px; max-width: 560px; }
 .formulaire label { display: grid; gap: 4px; font-weight: 600; font-size: 14px; }
-.formulaire input, .formulaire select, .formulaire textarea { font: inherit; font-size: 16px; font-weight: 400; padding: 11px 12px; border: 1px solid var(--lin-3); border-radius: 9px; background: var(--blanc); color: var(--encre); }
+.formulaire input, .formulaire select, .formulaire textarea { font: inherit; font-size: 16px; font-weight: 400; padding: 11px 12px; border: 1px solid #8a7a6a; border-radius: 9px; background: var(--blanc); color: var(--encre); }
 .formulaire textarea { min-height: 96px; resize: vertical; }
 .formulaire button { justify-self: start; border: 0; }
 .choix { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -335,7 +339,7 @@ button { font: inherit; cursor: pointer; }
 }
 
 /* Recherche rapide en tête des résultats */
-.recherche-mini { display: flex; gap: 6px; background: var(--blanc); border: 1px solid var(--lin-3); border-radius: 12px; padding: 5px; max-width: 560px; margin: 18px 0 18px; }
+.recherche-mini { display: flex; gap: 6px; background: var(--blanc); border: 1px solid #8a7a6a; border-radius: 12px; padding: 5px; max-width: 560px; margin: 18px 0 18px; }
 .recherche-mini:focus-within { box-shadow: 0 0 0 3px var(--or); border-color: transparent; }
 .recherche-mini input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 17px; padding: 8px 10px; background: transparent; color: var(--encre); }
 .recherche-mini button { border: 0; border-radius: 8px; background: var(--encre); color: var(--blanc); font-weight: 600; padding: 0 16px; display: inline-flex; align-items: center; gap: 6px; }

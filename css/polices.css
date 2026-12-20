@@ -2,3 +2,5 @@
 @font-face { font-family: "Fraunces"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(../fonts/fraunces-latin-standard-normal.woff2) format("woff2"); }
 @font-face { font-family: "Fraunces"; font-style: italic; font-weight: 100 900; font-display: swap; src: url(../fonts/fraunces-latin-standard-italic.woff2) format("woff2"); }
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(../fonts/inter-latin-wght-normal.woff2) format("woff2"); }
+/* Police de secours calée sur les mesures d'Inter : le texte ne « saute » pas quand Inter arrive */
+@font-face { font-family: "Inter Secours"; src: local("Arial"), local("Helvetica Neue"), local("Helvetica"); size-adjust: 107.1%; ascent-override: 90.2%; descent-override: 22.5%; line-gap-override: 0%; }

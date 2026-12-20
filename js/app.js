@@ -294,7 +294,7 @@
     const semaine = c.oh ? window.Horaires.semaineLisible(c.oh) : null;
     const auj = window.Horaires.jourIndex(new Date());
     const fond = document.createElement("div"); fond.className = "fiche-fond"; fond.addEventListener("click", () => fermerFiche());
-    const f = document.createElement("aside"); f.className = "fiche"; f.setAttribute("role", "dialog"); f.setAttribute("aria-modal", "true"); f.setAttribute("aria-labelledby", "fiche-nom");
+    const f = document.createElement("div"); f.className = "fiche"; f.setAttribute("role", "dialog"); f.setAttribute("aria-modal", "true"); f.setAttribute("aria-labelledby", "fiche-nom");
     const mail = window.CONFIG.emailContact;
     const lienErreur = mail
       ? `<a href="mailto:${mail}?subject=${encodeURIComponent("Correction : " + c.n)}&body=${encodeURIComponent("Fiche : " + c.n + " (" + c.id + ")\nCe qui est faux :\n")}">Signaler une erreur</a>`
