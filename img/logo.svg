@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Où trouver à Cholet</title>
+  <rect x="4" y="4" width="56" height="56" rx="6" fill="#c8102e"/>
+  <rect x="9" y="9" width="46" height="46" rx="2" fill="none" stroke="#fff" stroke-width="2.4"/>
+  <rect x="13.5" y="13.5" width="37" height="37" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.2"/>
+  <path d="M32 18c-6 0-10.5 4.5-10.5 10.2C21.5 36 32 46 32 46s10.5-10 10.5-17.8C42.5 22.5 38 18 32 18z" fill="#fff"/>
+  <circle cx="32" cy="28.4" r="4.1" fill="#c8102e"/>
+</svg>

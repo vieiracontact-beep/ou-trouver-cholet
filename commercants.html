@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espace commerçants — Où trouver à Cholet</title>
+  <meta name="description" content="Commerçants de Cholet : vérifiez, complétez ou faites ajouter gratuitement votre boutique dans le guide Où trouver à Cholet.">
+  <meta name="theme-color" content="#c8102e">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/polices.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur">
+      <a class="logo" href="./" aria-label="Où trouver à Cholet, accueil">
+        <img src="img/logo.svg" alt="" width="38" height="38">
+        <span class="logo-texte"><small>Où trouver</small><strong>à <em>Cholet</em></strong></span>
+      </a>
+      <nav class="nav" aria-label="Menu principal">
+        <a href="./#rayons">Rayons</a>
+        <a class="cta" href="./">Rechercher un produit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page trame">
+    <div class="conteneur">
+      <h1>Commerçants de Cholet, soyez trouvés.</h1>
+      <p>Chaque jour, des Choletais se demandent où acheter un objet près de chez eux. Le guide leur montre les boutiques de la ville qui le vendent. Votre commerce y a sa place, gratuitement.</p>
+
+      <div class="offres">
+        <div class="offre">
+          <h3>Fiche gratuite</h3>
+          <p class="prix">0 € <small>pour toujours</small></p>
+          <ul>
+            <li>Nom, adresse, téléphone, horaires</li>
+            <li>Lien vers votre site et l'itinéraire</li>
+            <li>Présence dans les recherches de vos produits</li>
+          </ul>
+        </div>
+        <div class="offre vedette">
+          <h3>Mise en avant</h3>
+          <p class="prix">15 € <small>/ mois, sans engagement</small></p>
+          <ul>
+            <li>En tête des résultats de vos produits, avec la mention « Partenaire »</li>
+            <li>Photos, actualités et promotions du moment</li>
+            <li>Statistiques mensuelles : vues, appels, itinéraires</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 id="corriger">Vérifier ou corriger votre fiche</h2>
+      <div class="carte-blanche">
+        <p>Cherchez votre commerce sur la <a href="./">page d'accueil</a>, ouvrez sa fiche et vérifiez les informations. Pour toute correction, un ajout ou un retrait de votre fiche, contactez-nous en indiquant le nom du commerce et ce qu'il faut changer.</p>
+        <p id="contact-pro" style="margin-top:12px"></p>
+      </div>
+
+      <h2>D'où viennent les informations ?</h2>
+      <p>Les fiches sont construites à partir d'<a href="https://www.openstreetmap.org" target="_blank" rel="noopener">OpenStreetMap</a>, la carte libre et collaborative, puis vérifiées et complétées avec les commerçants. Vous pouvez aussi corriger votre commerce directement sur OpenStreetMap : la correction sera reprise dans le guide à la prochaine mise à jour.</p>
+
+      <h2>Vous préférez ne pas apparaître ?</h2>
+      <p>Pas de problème : demandez le retrait de votre fiche, il sera fait rapidement. Seules des informations professionnelles sont affichées (jamais le nom du gérant).</p>
+    </div>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <div class="bas" style="border:0;padding:0">
+        <span><a href="./">Accueil</a> · <a href="mentions-legales.html">Mentions légales et confidentialité</a></span>
+        <span>Site créé par ASAS Service</span>
+      </div>
+    </div>
+  </footer>
+  <script src="js/config.js"></script>
+  <script>
+    (function () {
+      var el = document.getElementById("contact-pro"), m = window.CONFIG.emailContact;
+      el.innerHTML = m
+        ? '<a class="btn plein" href="mailto:' + m + '?subject=Ma%20fiche%20sur%20O%C3%B9%20trouver%20%C3%A0%20Cholet">Nous écrire : ' + m + '</a>'
+        : '<em>Adresse de contact bientôt disponible.</em>';
+    })();
+  </script>
+</body>
+</html>

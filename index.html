@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Où trouver à Cholet — le guide des commerces choletais</title>
+  <meta name="description" content="Tapez ce que vous cherchez (un verre à bière, des croquettes, une clé…) et découvrez les commerces de Cholet qui le vendent : adresse, horaires, téléphone et itinéraire.">
+  <meta name="theme-color" content="#c8102e">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <meta property="og:title" content="Où trouver à Cholet">
+  <meta property="og:description" content="Le guide des commerces choletais : tapez un produit, trouvez la boutique.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <link rel="stylesheet" href="css/polices.css">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebSite","name":"Où trouver à Cholet","inLanguage":"fr-FR",
+   "potentialAction":{"@type":"SearchAction","target":"/?q={search_term_string}","query-input":"required name=search_term_string"}}
+  </script>
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur">
+      <a class="logo" href="./" aria-label="Où trouver à Cholet, accueil">
+        <img src="img/logo.svg" alt="" width="38" height="38">
+        <span class="logo-texte"><small>Où trouver</small><strong>à <em>Cholet</em></strong></span>
+      </a>
+      <nav class="nav" aria-label="Menu principal">
+        <a href="#rayons">Rayons</a>
+        <a href="#comment">Comment ça marche</a>
+        <a class="cta" href="commercants.html"><span class="long">Vous êtes commerçant ?</span><span class="court">Commerçants</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="accueil trame" aria-labelledby="titre-accueil">
+      <div class="conteneur">
+        <div class="mouchoir">
+          <p class="surtitre">Le guide des commerces choletais</p>
+          <h1 id="titre-accueil">Ce que vous cherchez existe <em>à Cholet.</em></h1>
+          <form class="recherche" id="form-recherche" role="search">
+            <label for="q">
+              <span>Je recherche</span>
+              <input id="q" name="q" type="search" autocomplete="off" placeholder="un verre à bière, une clé…" enterkeyhint="search">
+            </label>
+            <button type="submit"><span data-icone="search"></span>Trouver à Cholet</button>
+          </form>
+          <div class="suggestions" id="suggestions">
+            <p>Par exemple :</p>
+          </div>
+        </div>
+        <div class="chiffres" id="chiffres"></div>
+      </div>
+    </section>
+
+    <section class="resultats" id="resultats" hidden aria-live="polite">
+      <div class="conteneur">
+        <div class="res-tete">
+          <div>
+            <h2 id="res-titre"></h2>
+            <p class="compris" id="res-compris"></p>
+          </div>
+          <div class="outils">
+            <button class="bascule" id="f-ouvert" aria-pressed="false" type="button"><span data-icone="clock"></span>Ouvert maintenant</button>
+            <button class="bascule" id="f-proche" aria-pressed="false" type="button"><span data-icone="locate"></span>Près de moi</button>
+            <button class="bascule bouton-carte" id="f-carte" aria-pressed="false" type="button"><span data-icone="map"></span>Carte</button>
+          </div>
+        </div>
+        <div class="types" id="types" role="group" aria-label="Filtrer par type de commerce"></div>
+        <div class="res-corps">
+          <div class="liste" id="liste"></div>
+          <div class="carte-map" id="carte-map"><div id="carte" role="region" aria-label="Carte des commerces"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rayons">
+      <div class="conteneur">
+        <div class="section-tete">
+          <h2>Parcourir les rayons de la ville</h2>
+          <p>Toutes les boutiques de Cholet, rangées comme dans un grand magasin.</p>
+        </div>
+        <div class="rayons" id="liste-rayons"></div>
+      </div>
+    </section>
+
+    <section class="section trame" id="comment">
+      <div class="conteneur">
+        <div class="section-tete">
+          <h2>Comment ça marche</h2>
+          <p>Pas besoin de savoir le nom de la boutique : dites simplement ce que vous voulez acheter.</p>
+        </div>
+        <div class="etapes">
+          <div class="etape"><h3>Tapez ce que vous cherchez</h3><p>Un objet, un aliment, un service : « une pile de montre », « un gâteau d'anniversaire », « une retouche de pantalon »…</p></div>
+          <div class="etape"><h3>On trouve les bons commerces</h3><p>Le guide repère les types de boutiques qui vendent ça et vous montre celles de Cholet, sur une carte.</p></div>
+          <div class="etape"><h3>Appelez ou passez en magasin</h3><p>Horaires, téléphone et itinéraire en un clic. Un petit appel avant de vous déplacer, et le tour est joué.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bandeau">
+      <div class="conteneur">
+        <div>
+          <h2>Acheter à Cholet, c'est faire vivre <em>la cité du mouchoir rouge.</em></h2>
+          <p>Avant d'aller chercher plus loin, regardez d'abord ce que l'on trouve ici. Derrière chaque vitrine de la rue Nationale ou des zones commerciales, il y a des Choletais qui conseillent, réparent et commandent pour vous.</p>
+          <p>Ce guide est fait à Cholet, pour les Choletais et tous les habitants du Choletais.</p>
+          <div class="lumieres" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+        <div class="mini-mouchoir" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="conteneur">
+        <div class="pro">
+          <div>
+            <h2>Vous tenez un commerce à Cholet ?</h2>
+            <p>Votre boutique est peut-être déjà dans le guide. Vérifiez votre fiche, complétez-la ou faites-la ajouter : c'est gratuit.</p>
+            <a class="btn plein" href="commercants.html"><span data-icone="store"></span>Gérer ma fiche</a>
+          </div>
+          <ul>
+            <li><span data-icone="check"></span>Soyez trouvé par les Choletais qui cherchent vos produits</li>
+            <li><span data-icone="check"></span>Horaires, téléphone et itinéraire toujours à jour</li>
+            <li><span data-icone="check"></span>Mise en avant possible pour passer en tête des résultats</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <div>
+        <a class="logo" href="./"><img src="img/logo.svg" alt="" width="38" height="38"><span class="logo-texte"><small>Où trouver</small><strong>à <em>Cholet</em></strong></span></a>
+        <p>Le guide indépendant des commerces de Cholet (49300). Les horaires peuvent changer : en cas de doute, appelez avant de vous déplacer.</p>
+      </div>
+      <div>
+        <h3>Le guide</h3>
+        <ul>
+          <li><a href="#rayons">Les rayons</a></li>
+          <li><a href="#comment">Comment ça marche</a></li>
+          <li><a href="commercants.html">Espace commerçants</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Informations</h3>
+        <ul>
+          <li><a href="mentions-legales.html">Mentions légales et confidentialité</a></li>
+          <li><a href="commercants.html#corriger">Signaler une erreur</a></li>
+        </ul>
+      </div>
+      <div class="bas">
+        <span>Données des commerces : © les contributrices et contributeurs d'<a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">OpenStreetMap</a>, licence ODbL.</span>
+        <span>Site créé par ASAS Service</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="vendor/leaflet/leaflet.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/icones.js" defer></script>
+  <script src="js/rayons.js" defer></script>
+  <script src="data/commerces.js" defer></script>
+  <script src="js/horaires.js" defer></script>
+  <script src="js/recherche.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
