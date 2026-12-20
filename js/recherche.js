@@ -38,7 +38,7 @@
   function motProche(m, cible) {
     if (m === cible) return 1;
     const court = Math.min(m.length, cible.length), long = Math.max(m.length, cible.length);
-    if (court >= 5 && court / long >= 0.75 && (cible.startsWith(m) || m.startsWith(cible))) return 0.85;
+    if (court >= 5 && court / long >= 0.75 && cible.startsWith(m)) return 0.85; // le mot tapé est le début du terme (« croq » → « croquettes »), pas l'inverse
     const tol = cible.length >= 8 ? 2 : cible.length >= 5 ? 1 : 0;
     // une faute de frappe garde en général la première lettre (évite « tapisserie » → « pâtisserie »)
     if (tol && m[0] === cible[0] && distance(m, cible) <= tol) return 0.75;

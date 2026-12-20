@@ -1,0 +1,282 @@
+# recherche|types attendus (un suffit)
+baguette|bakery
+pain de mie|bakery,supermarket
+croissant|bakery
+gâteau d'anniversaire|pastry,bakery
+pièce montée|pastry
+macarons|pastry,chocolate,confectionery
+galette des rois|bakery,pastry
+bûche de noël|pastry,bakery
+chocolat|chocolate,confectionery,supermarket
+bonbons|confectionery,supermarket
+steak|butcher,supermarket
+viande hachée|butcher,supermarket
+poulet rôti|butcher,deli,supermarket
+saucisson|butcher,deli,supermarket
+jambon|butcher,deli,supermarket
+huîtres|seafood,supermarket
+saumon fumé|seafood,supermarket,deli
+poisson frais|seafood,supermarket
+fromage|cheese,supermarket
+comté|cheese,supermarket
+lait|supermarket,convenience
+oeufs|supermarket,convenience,farm
+fruits et légumes|greengrocer,supermarket
+fraises|greengrocer,supermarket,farm
+légumes bio|organic,supermarket,greengrocer,farm
+produits bio|organic,supermarket
+vin rouge|wine,alcohol,supermarket
+champagne|wine,alcohol,supermarket
+bière artisanale|alcohol,wine,beverages,supermarket
+whisky|alcohol,wine,supermarket
+rhum|alcohol,wine,supermarket
+café en grain|coffee,tea,supermarket,deli
+thé|tea,coffee,supermarket
+épices|deli,supermarket
+produits asiatiques|supermarket,convenience,deli
+produits africains|supermarket,convenience
+plats cuisinés|deli,butcher,supermarket,frozen_food
+surgelés|frozen_food,supermarket
+glace|ice_cream,frozen_food,supermarket
+sushi|supermarket
+eau minérale|supermarket,convenience
+couches bébé|supermarket,baby_goods,chemist,pharmacy
+lait infantile|pharmacy,supermarket,baby_goods
+poussette|baby_goods
+siège auto|baby_goods,car_parts
+biberon|baby_goods,pharmacy
+doudou|baby_goods,toys
+lego|toys
+playmobil|toys
+puzzle|toys,games
+jeu de société|games,toys
+console ps5|video_games,electronics
+jeu vidéo|video_games,electronics
+manette|video_games,electronics
+cartes pokémon|games,toys,collector,books,newsagent
+figurine|toys,collector,games
+déguisement|party,toys,costume
+ballons de baudruche|party,variety_store
+décoration anniversaire|party,variety_store
+bougies d'anniversaire|party,variety_store,supermarket,pastry
+cotillons|party,variety_store
+costume homme|clothes,tailor
+robe de soirée|clothes,boutique
+robe de mariée|bridal,clothes,wedding
+costume de mariage|clothes,bridal,tailor,wedding
+jean|clothes
+manteau|clothes
+pull|clothes
+tee shirt|clothes
+vêtements enfant|clothes,baby_goods
+pyjama|clothes,underwear
+soutien gorge|underwear,clothes
+maillot de bain|clothes,sports,underwear
+chaussettes|clothes,underwear,shoes
+chaussures|shoes
+baskets|shoes,sports
+bottes|shoes
+chaussures de sécurité|shoes,workwear,doityourself,hardware
+tongs|shoes,clothes
+sac à main|bag,leather,clothes,fashion_accessories
+valise|bag,leather,luggage
+ceinture|leather,clothes,fashion_accessories
+casquette|clothes,fashion_accessories,sports
+lunettes de soleil|optician,fashion_accessories
+lunettes de vue|optician
+lentilles de contact|optician
+appareil auditif|hearing_aids
+montre|watches,jewelry
+pile de montre|watches,jewelry
+bracelet|jewelry,fashion_accessories
+bague|jewelry
+boucles d'oreilles|jewelry,fashion_accessories
+alliance|jewelry
+parfum|perfumery,cosmetics
+maquillage|cosmetics,perfumery
+crème hydratante|cosmetics,pharmacy,chemist
+vernis à ongles|cosmetics,beauty,perfumery
+coiffeur|hairdresser
+coupe de cheveux|hairdresser
+barbier|hairdresser
+coloration cheveux|hairdresser,hairdresser_supply,cosmetics
+lisseur|hairdresser_supply,electronics,appliance
+épilation|beauty
+manucure|beauty
+massage|beauty,massage
+tatouage|tattoo
+piercing|tattoo,jewelry
+médicament|pharmacy
+doliprane|pharmacy
+test de grossesse|pharmacy
+masque|pharmacy
+fauteuil roulant|medical_supply,pharmacy
+béquilles|medical_supply,pharmacy
+bas de contention|pharmacy,medical_supply
+téléphone portable|mobile_phone,electronics
+iphone|mobile_phone,electronics
+coque de téléphone|mobile_phone,electronics
+chargeur téléphone|mobile_phone,electronics
+écran cassé|mobile_phone,electronics_repair
+réparation téléphone|mobile_phone,electronics_repair
+forfait mobile|mobile_phone,telecommunication
+box internet|mobile_phone,telecommunication,electronics
+ordinateur portable|computer,electronics
+imprimante|computer,electronics,stationery
+cartouche d'encre|computer,stationery,electronics,copyshop
+clé usb|computer,electronics
+réparation ordinateur|computer,electronics_repair
+télévision|electronics,appliance
+casque audio|electronics,hifi,mobile_phone
+enceinte bluetooth|electronics,hifi
+appareil photo|photo,electronics
+photo d'identité|photo,copyshop
+tirage photo|photo,copyshop
+imprimer un document|copyshop,stationery
+piles|electronics,supermarket,variety_store,hardware,doityourself
+ampoule|doityourself,hardware,electrical,lighting
+lave linge|appliance,electronics
+frigo|appliance,electronics
+micro ondes|appliance,electronics
+aspirateur|appliance,electronics
+cafetière|appliance,electronics,variety_store
+robot cuisine|appliance,electronics,kitchen
+réparation électroménager|appliance,electronics_repair,repair
+perceuse|doityourself,hardware,tool_hire
+vis|doityourself,hardware
+peinture|paint,doityourself,hardware
+papier peint|interior_decoration,doityourself,paint,wallpaper
+carrelage|tiles,doityourself,building_materials,flooring
+parquet|flooring,doityourself,building_materials
+plaque de plâtre|doityourself,building_materials
+ciment|building_materials,doityourself
+robinet|doityourself,hardware,plumbing,bathroom_furnishing
+wc|doityourself,bathroom_furnishing,plumbing
+chauffe eau|doityourself,plumbing,hardware,heating
+poêle à granulés|fireplace,doityourself,heating,hardware
+bois de chauffage|fireplace,doityourself,garden_centre,fuel,firewood,farm
+granulés|fireplace,doityourself,garden_centre,fuel,heating,agrarian
+serrure|locksmith,doityourself,hardware
+double de clé|shoemaker,locksmith,hardware,key_cutter
+serrurier|locksmith,hardware,shoemaker
+fenêtre|window_construction,doityourself,glaziery
+volet roulant|window_construction,doityourself
+vitre cassée|glaziery,window_construction
+véranda|window_construction,builder,glaziery
+cuisine équipée|kitchen,furniture,doityourself
+salle de bain|bathroom_furnishing,doityourself,kitchen
+canapé|furniture
+matelas|bed,furniture
+lit|bed,furniture
+armoire|furniture
+meuble tv|furniture
+chaise|furniture
+table de jardin|garden_furniture,garden_centre,doityourself,furniture
+luminaire|lighting,interior_decoration,doityourself
+lampe|lighting,interior_decoration,doityourself
+rideaux|interior_decoration,fabric,curtain
+coussin|interior_decoration,fabric
+bougie|candles,interior_decoration,gift
+cadre photo|interior_decoration,photo,gift,frame
+miroir|interior_decoration,furniture,glaziery
+vaisselle|interior_decoration,houseware,variety_store
+verre à bière|interior_decoration,variety_store,alcohol
+poêle à frire|houseware,variety_store,interior_decoration,supermarket
+couteau de cuisine|houseware,variety_store,interior_decoration,hardware,knives
+linge de lit|interior_decoration,bed,fabric
+serviette de bain|interior_decoration,bed,fabric,variety_store
+fleurs|florist
+bouquet|florist
+plante verte|florist,garden_centre
+orchidée|florist,garden_centre
+couronne mortuaire|florist,funeral_directors
+graines|garden_centre,agrarian,doityourself
+terreau|garden_centre,doityourself
+tondeuse|garden_centre,doityourself,garden_machinery
+sapin de noël|garden_centre,florist,doityourself
+piscine|swimming_pool
+produit piscine|swimming_pool,garden_centre,doityourself
+spa jacuzzi|swimming_pool
+croquettes|pet
+litière|pet,supermarket
+aquarium|pet
+toilettage chien|pet,pet_grooming
+vélo|bicycle,sports
+vélo électrique|bicycle
+réparation vélo|bicycle
+trottinette électrique|bicycle,electronics,sports
+casque vélo|bicycle,sports
+raquette de tennis|sports
+ballon de foot|sports,toys
+vêtements de sport|sports,clothes
+chaussures de running|sports,shoes
+canne à pêche|fishing,sports
+appâts|fishing
+matériel de camping|sports,outdoor
+tente|sports,outdoor
+skateboard|sports
+arc tir à l'arc|sports,weapons,archery
+livre|books
+manga|books,comics
+bande dessinée|books,comics
+journal|newsagent,tobacco,books
+magazine|newsagent,tobacco,books
+cahier|stationery,books,supermarket
+fournitures scolaires|stationery,books,supermarket
+stylo|stationery,books
+carte d'anniversaire|stationery,books,newsagent,gift
+emballage cadeau|gift,stationery,variety_store,party
+laine à tricoter|fabric,sewing,craft,wool
+tissu|fabric,sewing
+machine à coudre|sewing,fabric
+retouche pantalon|tailor,dressmaker,sewing,clothes
+mercerie|sewing,fabric
+perles|craft,beads,jewelry
+loisirs créatifs|craft,art,books
+peinture acrylique|craft,art,stationery
+instrument de musique|musical_instrument,music
+guitare|musical_instrument,music
+vinyle|music,second_hand
+cigarettes|tobacco,newsagent
+cigarette électronique|e-cigarette,tobacco
+jeu à gratter|tobacco,newsagent,lottery
+timbres|tobacco,newsagent,post
+cadeau|gift,interior_decoration
+souvenir de cholet|gift,tourism,books,interior_decoration
+coffret cadeau|gift,interior_decoration,perfumery,wine,chocolate
+pneus|tyres,car_repair,car_parts
+vidange|car_repair,tyres,car_parts
+contrôle technique|car_repair,vehicle_inspection
+pare brise|car_repair,car_parts,glaziery
+batterie voiture|car_parts,car_repair,doityourself
+garage automobile|car_repair,car
+voiture d'occasion|car
+voiture neuve|car
+location voiture|car_rental,rental
+location utilitaire|car_rental,rental,doityourself
+moto|motorcycle
+scooter|motorcycle
+essence|fuel,gas
+gasoil|fuel,gas
+lavage voiture|car_wash,fuel,car_repair
+camping car|caravan,car
+pressing|dry_cleaning,laundry
+laverie|laundry,dry_cleaning
+cordonnier|shoemaker
+réparation chaussures|shoemaker
+agence de voyage|travel_agency
+billet d'avion|travel_agency
+pompes funèbres|funeral_directors
+envoi colis|post,copyshop,tobacco,newsagent
+point relais|post,tobacco,newsagent,convenience
+ouvert le dimanche|bakery,supermarket,convenience
+épicerie de nuit|convenience,supermarket
+dépanneur|convenience,supermarket
+objets d'occasion|second_hand,charity,antiques
+meubles d'occasion|second_hand,charity,antiques,furniture
+brocante|antiques,second_hand,charity
+dépôt vente|second_hand,charity,antiques
+or bijoux rachat|jewelry,gold_buyer,pawnbroker,second_hand
+cash converters|second_hand,pawnbroker,electronics
+déstockage|variety_store,general
+tout à 1 euro|variety_store,general

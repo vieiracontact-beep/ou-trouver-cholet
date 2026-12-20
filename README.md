@@ -50,3 +50,11 @@ Le public peut seulement **ajouter** des lignes (recherches, clics, inscriptions
 ## Administration
 
 `admin.html` (non référencée par Google). Première fois : tapez votre e-mail administrateur et un mot de passe, cliquez « Créer mon compte », confirmez l'e-mail reçu, puis connectez-vous.
+
+## Tester la recherche
+
+`outils/tests/` contient 524 recherches réalistes avec le type de commerce attendu. Pour tout vérifier après une modification du vocabulaire (`js/rayons.js`) :
+
+    node outils/tests/tester.js . outils/tests/requetes.txt
+    node outils/tests/tester.js . outils/tests/requetes2.txt
+    node outils/tests/tester.js . outils/tests/requetes3.txt

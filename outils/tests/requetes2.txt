@@ -1,0 +1,160 @@
+où acheter des piles|electronics,supermarket,variety_store,hardware,doityourself
+je cherche un cadeau pour ma femme|gift,jewelry,perfumery,cosmetics,florist,interior_decoration
+cadeau pour homme|gift,clothes,wine,alcohol,watches,jewelry
+cadeau naissance|baby_goods,toys,gift
+cadeau fête des mères|gift,florist,perfumery,jewelry,chocolate,interior_decoration
+un cadeau pas cher|gift,variety_store
+quelque chose pour mon chien|pet
+nourriture chat|pet,supermarket
+pâtée|pet,supermarket
+graines pour oiseaux|pet,garden_centre
+poisson rouge|pet
+réparer mon téléphone|mobile_phone,electronics_repair
+faire refaire mes clés|shoemaker,locksmith,hardware
+faire une photocopie|copyshop,stationery
+faire des photos d'identité|photo,copyshop
+réparer une fermeture éclair|tailor,dressmaker,sewing,shoemaker
+ourlet|tailor,dressmaker,sewing
+recharger bouteille de gaz|fuel,gas,supermarket,doityourself,hardware
+bouteille de gaz|fuel,gas,supermarket,doityourself,hardware
+charbon barbecue|doityourself,garden_centre,supermarket
+barbecue|doityourself,garden_centre,garden_furniture
+plancha|doityourself,garden_centre,appliance,electronics
+bâche|doityourself,hardware
+mort aux rats|doityourself,garden_centre,hardware,pet
+anti fourmis|doityourself,garden_centre,hardware
+pile bouton|electronics,watches,supermarket,variety_store
+câble hdmi|electronics,computer
+rallonge électrique|doityourself,hardware,electrical
+ampoule led|doityourself,hardware,electrical,lighting
+détecteur de fumée|doityourself,hardware,electrical
+boîte aux lettres|doityourself,hardware
+pot de fleur|garden_centre,florist,doityourself,interior_decoration
+engrais|garden_centre,doityourself,agrarian
+tuyau d'arrosage|garden_centre,doityourself
+débroussailleuse|garden_centre,doityourself,garden_machinery
+tronçonneuse|garden_centre,doityourself,garden_machinery
+nettoyeur haute pression|doityourself,garden_centre,tool_hire,rental
+location mini pelle|tool_hire,rental,doityourself
+carton de déménagement|doityourself,rental,variety_store,stationery
+déménagement|rental,doityourself
+lunette de toilette|doityourself,bathroom_furnishing,variety_store
+pommeau de douche|doityourself,bathroom_furnishing,hardware
+joint silicone|doityourself,hardware
+colle forte|doityourself,hardware,stationery
+scotch|stationery,doityourself,variety_store
+enveloppes|stationery,tobacco,newsagent,books
+agenda|stationery,books
+calculatrice|stationery,books,electronics
+cartable|stationery,books,bag,toys
+trousse|stationery,books
+calendrier de l'avent|chocolate,supermarket,toys,confectionery,variety_store
+foie gras|deli,butcher,supermarket,wine
+escargots|deli,butcher,seafood,supermarket
+plateau de fruits de mer|seafood
+traiteur mariage|deli,butcher,pastry,caterer
+gâteau sans gluten|pastry,bakery,supermarket
+pain sans gluten|bakery,supermarket,organic
+kebab|fast_food,restaurant,butcher,supermarket
+viande halal|butcher,supermarket
+produits portugais|supermarket,convenience,deli
+produits polonais|supermarket,convenience,deli
+noix de coco|greengrocer,supermarket
+pastèque|greengrocer,supermarket
+miel|farm,deli,supermarket,organic
+cidre|alcohol,wine,farm,supermarket
+jus de pomme|farm,supermarket,greengrocer
+glaçons|supermarket,convenience,fuel
+eau gazeuse|supermarket,convenience
+capsules nespresso|coffee,supermarket,electronics,appliance
+thermos|houseware,variety_store,sports,interior_decoration
+gourde|sports,variety_store,houseware
+lunch box|variety_store,houseware,interior_decoration
+casserole|houseware,variety_store,interior_decoration
+cocotte minute|houseware,variety_store,appliance,interior_decoration
+mixeur|appliance,electronics
+grille pain|appliance,electronics
+fer à repasser|appliance,electronics
+sèche cheveux|appliance,electronics,hairdresser_supply
+rasoir électrique|appliance,electronics,chemist
+brosse à dents électrique|appliance,electronics,pharmacy,chemist
+pèse personne|appliance,electronics,pharmacy
+radiateur électrique|doityourself,appliance,electronics,hardware
+ventilateur|doityourself,appliance,electronics
+climatiseur|doityourself,appliance,electronics
+déshumidificateur|doityourself,appliance,electronics
+store banne|window_construction,doityourself,awning
+moustiquaire|doityourself,window_construction
+porte d'entrée|window_construction,doityourself,door_construction
+portail|doityourself,window_construction,metal_construction
+cuisiniste|kitchen
+salle d'exposition salle de bain|bathroom_furnishing,doityourself,tiles
+paillasson|doityourself,interior_decoration,variety_store
+tapis|interior_decoration,carpet,variety_store
+horloge|interior_decoration,watches,variety_store
+réveil|watches,electronics,variety_store,interior_decoration
+plaid|interior_decoration,bed,variety_store
+couette|bed,interior_decoration,variety_store
+oreiller|bed,interior_decoration,variety_store
+sommier|bed,furniture
+bureau enfant|furniture
+étagère|furniture,doityourself,interior_decoration
+dressing|furniture,doityourself,kitchen
+écharpe|clothes,fashion_accessories
+gants|clothes,fashion_accessories,sports
+parapluie|clothes,fashion_accessories,variety_store
+chapeau|clothes,fashion_accessories,hat
+cravate|clothes,tailor
+noeud papillon|clothes,tailor
+costume enfant|clothes,toys
+tenue de travail|workwear,clothes,doityourself
+blouse|clothes,workwear,medical_supply
+uniforme|clothes,workwear
+collants|clothes,underwear,supermarket
+lingerie|underwear,clothes
+maillot cholet basket|sports
+survêtement|sports,clothes
+kimono judo|sports
+chaussures de foot|sports,shoes
+patins à glace|sports
+ski|sports
+sac à dos|bag,sports,luggage,leather,stationery
+portefeuille|leather,bag,fashion_accessories
+cadenas vélo|bicycle,sports,doityourself,hardware
+chambre à air|bicycle,sports
+pneu vélo|bicycle,sports
+trottinette|bicycle,sports,toys
+draisienne|toys,bicycle,sports
+balançoire|toys,garden_centre,doityourself
+trampoline|toys,garden_centre,sports,doityourself
+piscine gonflable|toys,garden_centre,swimming_pool,variety_store
+pistolet à eau|toys,variety_store
+cerf volant|toys,sports
+jeux de cartes|games,toys,tobacco,newsagent,books
+loto fdj|tobacco,newsagent,lottery
+recharge paysafecard|tobacco,newsagent
+mandat cash|post,tobacco
+nespresso|coffee,supermarket,electronics,appliance
+darty|electronics,appliance
+ikea|furniture
+leroy merlin|doityourself
+decathlon|sports
+action|variety_store
+lidl|supermarket
+pharmacie de garde|pharmacy
+opticien|optician
+audioprothésiste|hearing_aids
+vétérinaire|veterinary,pet
+toiletteur|pet,pet_grooming
+cordonnerie|shoemaker
+clés de voiture|shoemaker,locksmith,car_parts,car_repair
+plaque d'immatriculation|car_parts,car_repair,shoemaker,locksmith
+essuie glace|car_parts,car_repair,doityourself,supermarket
+huile moteur|car_parts,car_repair,fuel,supermarket
+siège auto bébé|baby_goods,car_parts
+attelage remorque|car_parts,car_repair,rental
+remorque|rental,car_parts,tool_hire,doityourself
+casque moto|motorcycle
+blouson moto|motorcycle
+pièces moto|motorcycle
+voiture sans permis|car

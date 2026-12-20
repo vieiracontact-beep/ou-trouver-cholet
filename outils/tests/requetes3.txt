@@ -1,0 +1,83 @@
+boulangeri|bakery
+pharmacy|pharmacy
+farmacie|pharmacy
+fleuriste|florist
+fleurisste|florist
+coiffeuse|hairdresser
+cordonier|shoemaker
+bijouteri|jewelry
+chocolat noir|chocolate,confectionery,supermarket
+croquette chien|pet
+croquettes chat|pet
+litiere chat|pet,supermarket
+telephone|mobile_phone,electronics
+portable samsung|mobile_phone,electronics
+ecouteurs|electronics,mobile_phone,hifi
+airpods|electronics,mobile_phone
+chargeur|mobile_phone,electronics
+cable usb|electronics,computer,mobile_phone
+souris sans fil|computer,electronics
+clavier|computer,electronics
+jeux pc|video_games,electronics,computer
+nintendo switch|video_games,electronics,toys
+pokemon|games,toys,books,video_games
+barbie|toys
+peluche|toys,baby_goods
+velo enfant|bicycle,toys,sports
+roller enfant|sports,toys
+cartable école|stationery,books,bag,toys
+crayons de couleur|stationery,books,supermarket
+feutres|stationery,books
+classeur|stationery,books,supermarket
+gâteau|pastry,bakery
+tarte|pastry,bakery
+pizza|supermarket,bakery,frozen_food
+pates|supermarket,deli
+riz|supermarket
+huile d'olive|supermarket,deli
+sel|supermarket
+sucre|supermarket
+farine|supermarket,bakery
+levure|supermarket
+beurre|supermarket,cheese
+yaourt|supermarket
+jambon blanc|butcher,deli,supermarket
+lardons|butcher,supermarket
+merguez|butcher,supermarket
+rôti de porc|butcher,supermarket
+gigot|butcher,supermarket
+poulet|butcher,supermarket
+crevettes|seafood,supermarket
+moules|seafood,supermarket
+saucisses|butcher,supermarket
+pomme de terre|greengrocer,supermarket,farm
+tomates|greengrocer,supermarket,farm
+bananes|greengrocer,supermarket
+oranges|greengrocer,supermarket
+pain complet|bakery
+brioche|bakery,pastry
+crêpes|bakery,supermarket,pastry
+papier toilette|supermarket,convenience
+lessive|supermarket,convenience
+produit vaisselle|supermarket,convenience
+eponge|supermarket,variety_store
+sac poubelle|supermarket,variety_store,convenience
+shampoing|supermarket,cosmetics,hairdresser_supply,pharmacy,chemist
+gel douche|supermarket,cosmetics,pharmacy,chemist
+dentifrice|supermarket,pharmacy,chemist
+deodorant|supermarket,cosmetics,pharmacy,chemist
+couches|supermarket,baby_goods,pharmacy
+mouchoirs|supermarket,convenience,pharmacy
+mouchoir de cholet|gift,tourism,books,interior_decoration
+tablier|interior_decoration,clothes,variety_store
+nappe|interior_decoration,variety_store,fabric
+cintre|variety_store,interior_decoration,doityourself
+boite de rangement|variety_store,doityourself,interior_decoration
+panier à linge|variety_store,interior_decoration,doityourself
+poubelle|variety_store,doityourself,interior_decoration
+escabeau|doityourself,hardware
+tournevis|doityourself,hardware
+marteau|doityourself,hardware
+scie|doityourself,hardware
+niveau a bulle|doityourself,hardware
+mètre ruban|doityourself,hardware
